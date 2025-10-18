@@ -29,40 +29,49 @@
         private void InitializeComponent()
         {
             this.Lbl_T_CPU = new System.Windows.Forms.Label();
-            this.button1 = new System.Windows.Forms.Button();
+            this.Btn_Anadir = new System.Windows.Forms.Button();
             this.Rad_T_Llegada = new System.Windows.Forms.RadioButton();
             this.Nud_T_CPU = new System.Windows.Forms.NumericUpDown();
             this.numericUpDown1 = new System.Windows.Forms.NumericUpDown();
             this.Lbl_Prioridad = new System.Windows.Forms.Label();
             this.numericUpDown2 = new System.Windows.Forms.NumericUpDown();
             this.Lbl_T_Llegada = new System.Windows.Forms.Label();
+            this.Dtg_Procesos = new System.Windows.Forms.DataGridView();
+            this.Grp_Procesos = new System.Windows.Forms.GroupBox();
+            this.Btn_Resolver = new System.Windows.Forms.Button();
+            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.Nud_T_CPU)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Dtg_Procesos)).BeginInit();
+            this.Grp_Procesos.SuspendLayout();
             this.SuspendLayout();
             // 
             // Lbl_T_CPU
             // 
             this.Lbl_T_CPU.AutoSize = true;
-            this.Lbl_T_CPU.Location = new System.Drawing.Point(58, 33);
+            this.Lbl_T_CPU.Location = new System.Drawing.Point(41, 27);
             this.Lbl_T_CPU.Name = "Lbl_T_CPU";
             this.Lbl_T_CPU.Size = new System.Drawing.Size(75, 22);
             this.Lbl_T_CPU.TabIndex = 0;
             this.Lbl_T_CPU.Text = "T. CPU:";
             // 
-            // button1
+            // Btn_Anadir
             // 
-            this.button1.Location = new System.Drawing.Point(267, 232);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(87, 36);
-            this.button1.TabIndex = 2;
-            this.button1.Text = "button1";
-            this.button1.UseVisualStyleBackColor = true;
+            this.Btn_Anadir.Location = new System.Drawing.Point(92, 171);
+            this.Btn_Anadir.Name = "Btn_Anadir";
+            this.Btn_Anadir.Size = new System.Drawing.Size(114, 53);
+            this.Btn_Anadir.TabIndex = 2;
+            this.Btn_Anadir.Text = "Añadir";
+            this.Btn_Anadir.UseVisualStyleBackColor = true;
             // 
             // Rad_T_Llegada
             // 
             this.Rad_T_Llegada.AutoSize = true;
-            this.Rad_T_Llegada.Location = new System.Drawing.Point(83, 100);
+            this.Rad_T_Llegada.Location = new System.Drawing.Point(66, 94);
             this.Rad_T_Llegada.Name = "Rad_T_Llegada";
             this.Rad_T_Llegada.Size = new System.Drawing.Size(114, 26);
             this.Rad_T_Llegada.TabIndex = 3;
@@ -72,14 +81,14 @@
             // 
             // Nud_T_CPU
             // 
-            this.Nud_T_CPU.Location = new System.Drawing.Point(139, 31);
+            this.Nud_T_CPU.Location = new System.Drawing.Point(122, 25);
             this.Nud_T_CPU.Name = "Nud_T_CPU";
             this.Nud_T_CPU.Size = new System.Drawing.Size(84, 27);
             this.Nud_T_CPU.TabIndex = 4;
             // 
             // numericUpDown1
             // 
-            this.numericUpDown1.Location = new System.Drawing.Point(139, 67);
+            this.numericUpDown1.Location = new System.Drawing.Point(122, 61);
             this.numericUpDown1.Minimum = new decimal(new int[] {
             1,
             0,
@@ -97,7 +106,7 @@
             // Lbl_Prioridad
             // 
             this.Lbl_Prioridad.AutoSize = true;
-            this.Lbl_Prioridad.Location = new System.Drawing.Point(46, 69);
+            this.Lbl_Prioridad.Location = new System.Drawing.Point(29, 63);
             this.Lbl_Prioridad.Name = "Lbl_Prioridad";
             this.Lbl_Prioridad.Size = new System.Drawing.Size(87, 22);
             this.Lbl_Prioridad.TabIndex = 5;
@@ -105,7 +114,7 @@
             // 
             // numericUpDown2
             // 
-            this.numericUpDown2.Location = new System.Drawing.Point(139, 132);
+            this.numericUpDown2.Location = new System.Drawing.Point(122, 126);
             this.numericUpDown2.Name = "numericUpDown2";
             this.numericUpDown2.Size = new System.Drawing.Size(84, 27);
             this.numericUpDown2.TabIndex = 8;
@@ -114,26 +123,91 @@
             // Lbl_T_Llegada
             // 
             this.Lbl_T_Llegada.AutoSize = true;
-            this.Lbl_T_Llegada.Location = new System.Drawing.Point(32, 134);
+            this.Lbl_T_Llegada.Location = new System.Drawing.Point(15, 128);
             this.Lbl_T_Llegada.Name = "Lbl_T_Llegada";
             this.Lbl_T_Llegada.Size = new System.Drawing.Size(101, 22);
             this.Lbl_T_Llegada.TabIndex = 7;
             this.Lbl_T_Llegada.Text = "T. Llegada:";
             this.Lbl_T_Llegada.Visible = false;
             // 
+            // Dtg_Procesos
+            // 
+            this.Dtg_Procesos.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.AllCells;
+            this.Dtg_Procesos.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
+            this.Dtg_Procesos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.Dtg_Procesos.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.Column1,
+            this.Column2,
+            this.Column3,
+            this.Column4});
+            this.Dtg_Procesos.Dock = System.Windows.Forms.DockStyle.Right;
+            this.Dtg_Procesos.Location = new System.Drawing.Point(243, 0);
+            this.Dtg_Procesos.Name = "Dtg_Procesos";
+            this.Dtg_Procesos.RowHeadersVisible = false;
+            this.Dtg_Procesos.Size = new System.Drawing.Size(434, 303);
+            this.Dtg_Procesos.TabIndex = 9;
+            // 
+            // Grp_Procesos
+            // 
+            this.Grp_Procesos.Controls.Add(this.numericUpDown2);
+            this.Grp_Procesos.Controls.Add(this.Lbl_T_Llegada);
+            this.Grp_Procesos.Controls.Add(this.numericUpDown1);
+            this.Grp_Procesos.Controls.Add(this.Lbl_Prioridad);
+            this.Grp_Procesos.Controls.Add(this.Nud_T_CPU);
+            this.Grp_Procesos.Controls.Add(this.Rad_T_Llegada);
+            this.Grp_Procesos.Controls.Add(this.Btn_Anadir);
+            this.Grp_Procesos.Controls.Add(this.Lbl_T_CPU);
+            this.Grp_Procesos.Dock = System.Windows.Forms.DockStyle.Top;
+            this.Grp_Procesos.Location = new System.Drawing.Point(0, 0);
+            this.Grp_Procesos.Name = "Grp_Procesos";
+            this.Grp_Procesos.Size = new System.Drawing.Size(243, 234);
+            this.Grp_Procesos.TabIndex = 10;
+            this.Grp_Procesos.TabStop = false;
+            this.Grp_Procesos.Text = "Procesos";
+            // 
+            // Btn_Resolver
+            // 
+            this.Btn_Resolver.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.Btn_Resolver.Location = new System.Drawing.Point(0, 234);
+            this.Btn_Resolver.Name = "Btn_Resolver";
+            this.Btn_Resolver.Size = new System.Drawing.Size(243, 69);
+            this.Btn_Resolver.TabIndex = 11;
+            this.Btn_Resolver.Text = "Resolver";
+            this.Btn_Resolver.UseVisualStyleBackColor = true;
+            // 
+            // Column1
+            // 
+            this.Column1.HeaderText = "Proceso";
+            this.Column1.Name = "Column1";
+            this.Column1.Width = 101;
+            // 
+            // Column2
+            // 
+            this.Column2.HeaderText = "T. CPU";
+            this.Column2.Name = "Column2";
+            this.Column2.Width = 95;
+            // 
+            // Column3
+            // 
+            this.Column3.HeaderText = "Prioridad";
+            this.Column3.Name = "Column3";
+            this.Column3.Width = 107;
+            // 
+            // Column4
+            // 
+            this.Column4.HeaderText = "T. LLegada";
+            this.Column4.Name = "Column4";
+            this.Column4.Visible = false;
+            this.Column4.Width = 127;
+            // 
             // Fmr_Prioridades
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(463, 344);
-            this.Controls.Add(this.numericUpDown2);
-            this.Controls.Add(this.Lbl_T_Llegada);
-            this.Controls.Add(this.numericUpDown1);
-            this.Controls.Add(this.Lbl_Prioridad);
-            this.Controls.Add(this.Nud_T_CPU);
-            this.Controls.Add(this.Rad_T_Llegada);
-            this.Controls.Add(this.button1);
-            this.Controls.Add(this.Lbl_T_CPU);
+            this.ClientSize = new System.Drawing.Size(677, 303);
+            this.Controls.Add(this.Btn_Resolver);
+            this.Controls.Add(this.Grp_Procesos);
+            this.Controls.Add(this.Dtg_Procesos);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "Fmr_Prioridades";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -141,21 +215,30 @@
             ((System.ComponentModel.ISupportInitialize)(this.Nud_T_CPU)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDown2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.Dtg_Procesos)).EndInit();
+            this.Grp_Procesos.ResumeLayout(false);
+            this.Grp_Procesos.PerformLayout();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
         #endregion
 
         private System.Windows.Forms.Label Lbl_T_CPU;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button Btn_Anadir;
         private System.Windows.Forms.RadioButton Rad_T_Llegada;
         private System.Windows.Forms.NumericUpDown Nud_T_CPU;
         private System.Windows.Forms.NumericUpDown numericUpDown1;
         private System.Windows.Forms.Label Lbl_Prioridad;
         private System.Windows.Forms.NumericUpDown numericUpDown2;
         private System.Windows.Forms.Label Lbl_T_Llegada;
+        private System.Windows.Forms.DataGridView Dtg_Procesos;
+        private System.Windows.Forms.GroupBox Grp_Procesos;
+        private System.Windows.Forms.Button Btn_Resolver;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
     }
 }
 
