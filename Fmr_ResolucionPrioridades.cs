@@ -23,37 +23,31 @@ namespace Algoritmos_de_Planificacion_
 
         private void Fmr_ResolucionPrioridades_Load(object sender, EventArgs e)
         {
-            Dtg_Resolucion.Rows.Clear();
-            Dtg_Resolucion.Columns.Clear();
-
-            while (!colaResolver.ColaVacia())
+            while (colaResolver.ColaVacia())
             {
-                NodoPrioridades menor = BuscarMenorPrioridad();
-                Mostrar(menor);
+                Mostrar(BuscarMenorPrioridad());
             }
         }
         public NodoPrioridades BuscarMenorPrioridad()
         {
-            NodoPrioridades actual = colaResolver.DevolverFrente();
-            NodoPrioridades menor = actual;
-            int minimo = actual.Prioridad;
+            int minimo = colaResolver.DevolverFrente().Prioridad;
+            NodoPrioridades puntAux = colaResolver.DevolverFrente();
 
-            while (actual != null)
+            while (puntAux != null)
             {
-                if (actual.Prioridad < minimo)
+                if (puntAux.Prioridad < minimo)
                 {
-                    minimo = actual.Prioridad;
-                    menor = actual;
+                    minimo = puntAux.Prioridad;
                 }
-                actual = actual.Direccion;
+                puntAux = puntAux.Direccion;
             }
 
-            return menor;
+            return puntAux;
         }
         public void Mostrar(NodoPrioridades menorPrioridad)
         {
             int contadorMS = 0;
-            NodoPrioridades actual = colaResolver.DevolverFrente();
+            NodoPrioridades puntAux = colaResolver.DevolverFrente();
             if (contadorTiempo == 0)
             {
                 Dtg_Resolucion.Columns.Add("", "@");
@@ -63,11 +57,11 @@ namespace Algoritmos_de_Planificacion_
             {
                 Dtg_Resolucion.Columns.Add("", menorPrioridad.Proceso.ToString() + (menorPrioridad.TCpu - contadorMS));
                 Dtg_Resolucion.Rows.Add(contadorTiempo);
-                while (actual != null)
+                while (puntAux != null)
                 {
-                    if (actual.TLlegada >= contadorTiempo)
+                    if (puntAux.TLlegada >= contadorTiempo)
                     {
-                        Dtg_Resolucion.Rows.Add(actual.Proceso.ToString() + actual.TCpu);
+                        Dtg_Resolucion.Rows.Add(puntAux.Proceso.ToString() + puntAux.TCpu);
                     }
                 }
                 contadorTiempo++;
