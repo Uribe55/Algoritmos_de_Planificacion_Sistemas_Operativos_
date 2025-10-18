@@ -14,6 +14,7 @@ namespace Algoritmos_de_Planificacion_
     {
         ColaPrioridades colaResolver;
         int contadorTiempo;
+
         public Fmr_ResolucionPrioridades(ColaPrioridades objeto)
         {
             InitializeComponent();
@@ -23,49 +24,95 @@ namespace Algoritmos_de_Planificacion_
 
         private void Fmr_ResolucionPrioridades_Load(object sender, EventArgs e)
         {
-            while (colaResolver.ColaVacia())
+            Dtg_Resolucion.Rows.Clear();
+            Dtg_Resolucion.Columns.Clear();
+
+            // Columnas principales
+            Dtg_Resolucion.Columns.Add("Tiempo", "Tiempo");
+            Dtg_Resolucion.Columns.Add("Ejecucion", "Ejecución");
+            Dtg_Resolucion.Columns.Add("Preparado", "Preparado");
+
+            // Simulación
+            while (!colaResolver.ColaVacia())
             {
-                Mostrar(BuscarMenorPrioridad());
+                NodoPrioridades menor = BuscarMenorPrioridad();
+                EjecutarProceso(menor);
             }
         }
+
         public NodoPrioridades BuscarMenorPrioridad()
         {
-            int minimo = colaResolver.DevolverFrente().Prioridad;
-            NodoPrioridades puntAux = colaResolver.DevolverFrente();
+            NodoPrioridades actual = colaResolver.DevolverFrente();
+            NodoPrioridades menor = actual;
+            int minimo = actual.Prioridad;
 
-            while (puntAux != null)
+            while (actual != null)
             {
-                if (puntAux.Prioridad < minimo)
+                if (actual.Prioridad < minimo)
                 {
-                    minimo = puntAux.Prioridad;
+                    minimo = actual.Prioridad;
+                    menor = actual;
                 }
-                puntAux = puntAux.Direccion;
+                actual = actual.Direccion;
             }
 
-            return puntAux;
+            return menor;
         }
-        public void Mostrar(NodoPrioridades menorPrioridad)
+
+        public void EjecutarProceso(NodoPrioridades proceso)
         {
-            int contadorMS = 0;
-            NodoPrioridades puntAux = colaResolver.DevolverFrente();
-            if (contadorTiempo == 0)
+            // Mostrar ejecución del proceso por cada ms
+            for (int i = proceso.TCpu; i > 0; i--)
             {
-                Dtg_Resolucion.Columns.Add("", "@");
+                string ejecucion = proceso.Proceso.ToString() + i;
+                string preparados = ObtenerColaPreparados(proceso.Proceso);
+
+                Dtg_Resolucion.Rows.Add(contadorTiempo.ToString(), ejecucion, preparados);
                 contadorTiempo++;
             }
-            else
+
+            // Remover el proceso ya ejecutado
+            EliminarProceso(proceso.Proceso);
+        }
+
+        public string ObtenerColaPreparados(char procesoActual)
+        {
+            List<string> preparados = new List<string>();
+            NodoPrioridades aux = colaResolver.DevolverFrente();
+
+            while (aux != null)
             {
-                Dtg_Resolucion.Columns.Add("", menorPrioridad.Proceso.ToString() + (menorPrioridad.TCpu - contadorMS));
-                Dtg_Resolucion.Rows.Add(contadorTiempo);
-                while (puntAux != null)
+                if (aux.Proceso != procesoActual)
                 {
-                    if (puntAux.TLlegada >= contadorTiempo)
-                    {
-                        Dtg_Resolucion.Rows.Add(puntAux.Proceso.ToString() + puntAux.TCpu);
-                    }
+                    preparados.Add(aux.Proceso.ToString() + aux.TCpu.ToString());
                 }
-                contadorTiempo++;
-                contadorMS++;
+                aux = aux.Direccion;
+            }
+
+            return string.Join(" - ", preparados);
+        }
+
+        public void EliminarProceso(char proceso)
+        {
+            NodoPrioridades actual = colaResolver.DevolverFrente();
+            NodoPrioridades anterior = null;
+
+            while (actual != null)
+            {
+                if (actual.Proceso == proceso)
+                {
+                    if (anterior == null)
+                    {
+                        colaResolver.Desencolar();
+                    }
+                    else
+                    {
+                        anterior.Direccion = actual.Direccion;
+                    }
+                    break;
+                }
+                anterior = actual;
+                actual = actual.Direccion;
             }
         }
 
