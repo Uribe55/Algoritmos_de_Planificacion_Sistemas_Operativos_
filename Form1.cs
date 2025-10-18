@@ -53,6 +53,13 @@ namespace Algoritmos_de_Planificacion_
             }
         }
 
+        private void Btn_Resolver_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            Fmr_ResolucionPrioridades fmr_ResolucionPrioridades = new Fmr_ResolucionPrioridades(objetoCola);
+            fmr_ResolucionPrioridades.Show();
+        }
+
         private void Rad_T_Llegada_CheckedChanged(object sender, EventArgs e)
         {
             if (Rad_T_Llegada.Checked)

@@ -186,6 +186,7 @@
             this.Btn_Resolver.TabIndex = 11;
             this.Btn_Resolver.Text = "Resolver";
             this.Btn_Resolver.UseVisualStyleBackColor = true;
+            this.Btn_Resolver.Click += new System.EventHandler(this.Btn_Resolver_Click);
             // 
             // Column1
             // 
