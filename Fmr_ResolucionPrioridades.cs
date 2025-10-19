@@ -1,24 +1,22 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Algoritmos_de_Planificacion_
 {
     public partial class Fmr_ResolucionPrioridades : Form
     {
-        ColaPrioridades colaResolver;
+        ColaPrioridades colaInicial;   // Cola original con T_Llegada
+        ColaPrioridades colaListos;    // Cola de procesos que ya llegaron
         int contadorTiempo;
 
         public Fmr_ResolucionPrioridades(ColaPrioridades objeto)
         {
             InitializeComponent();
-            colaResolver = objeto;
+            colaInicial = objeto;
+            colaListos = new ColaPrioridades();
             contadorTiempo = 0;
         }
 
@@ -27,22 +25,61 @@ namespace Algoritmos_de_Planificacion_
             Dtg_Resolucion.Rows.Clear();
             Dtg_Resolucion.Columns.Clear();
 
-            // Columnas principales
             Dtg_Resolucion.Columns.Add("Tiempo", "Tiempo");
             Dtg_Resolucion.Columns.Add("Ejecucion", "Ejecución");
             Dtg_Resolucion.Columns.Add("Preparado", "Preparado");
 
-            // Simulación
-            while (!colaResolver.ColaVacia())
+            Simular();
+        }
+
+        private void Simular()
+        {
+            // Mientras haya procesos por llegar o listos para ejecutar
+            while (!colaInicial.ColaVacia() || !colaListos.ColaVacia())
             {
-                NodoPrioridades menor = BuscarMenorPrioridad();
-                EjecutarProceso(menor);
+                // Mover procesos que ya "llegaron" al tiempo actual
+                MoverProcesosListos();
+
+                if (!colaListos.ColaVacia())
+                {
+                    NodoPrioridades menor = BuscarMenorPrioridad(colaListos);
+                    EjecutarProceso(menor);
+                }
+                else
+                {
+                    // CPU ociosa
+                    Dtg_Resolucion.Rows.Add(contadorTiempo.ToString(), "⌀", "");
+                    contadorTiempo++;
+                }
             }
         }
 
-        public NodoPrioridades BuscarMenorPrioridad()
+        private void MoverProcesosListos()
         {
-            NodoPrioridades actual = colaResolver.DevolverFrente();
+            // Pasar los procesos cuyo tiempo de llegada <= contadorTiempo
+            NodoPrioridades actual = colaInicial.DevolverFrente();
+            List<NodoPrioridades> porMover = new List<NodoPrioridades>();
+
+            while (actual != null)
+            {
+                if (actual.TLlegada <= contadorTiempo)
+                {
+                    porMover.Add(actual);
+                }
+                actual = actual.Direccion;
+            }
+
+            // Moverlos efectivamente
+            foreach (var nodo in porMover)
+            {
+                colaListos.Encolar(nodo.Prioridad, nodo.TCpu, nodo.TLlegada);
+                EliminarProceso(colaInicial, nodo.Proceso);
+            }
+        }
+
+        private NodoPrioridades BuscarMenorPrioridad(ColaPrioridades cola)
+        {
+            NodoPrioridades actual = cola.DevolverFrente();
             NodoPrioridades menor = actual;
             int minimo = actual.Prioridad;
 
@@ -59,42 +96,41 @@ namespace Algoritmos_de_Planificacion_
             return menor;
         }
 
-        public void EjecutarProceso(NodoPrioridades proceso)
+        private void EjecutarProceso(NodoPrioridades proceso)
         {
-            // Mostrar ejecución del proceso por cada ms
             for (int i = proceso.TCpu; i > 0; i--)
             {
+                // En cada unidad de tiempo, pueden llegar nuevos procesos
+                MoverProcesosListos();
+
                 string ejecucion = proceso.Proceso.ToString() + i;
-                string preparados = ObtenerColaPreparados(proceso.Proceso);
+                string preparados = ObtenerColaPreparados(colaListos, proceso.Proceso);
 
                 Dtg_Resolucion.Rows.Add(contadorTiempo.ToString(), ejecucion, preparados);
                 contadorTiempo++;
             }
 
-            // Remover el proceso ya ejecutado
-            EliminarProceso(proceso.Proceso);
+            EliminarProceso(colaListos, proceso.Proceso);
         }
 
-        public string ObtenerColaPreparados(char procesoActual)
+        private string ObtenerColaPreparados(ColaPrioridades cola, char procesoActual)
         {
             List<string> preparados = new List<string>();
-            NodoPrioridades aux = colaResolver.DevolverFrente();
+            NodoPrioridades aux = cola.DevolverFrente();
 
             while (aux != null)
             {
                 if (aux.Proceso != procesoActual)
-                {
                     preparados.Add(aux.Proceso.ToString() + aux.TCpu.ToString());
-                }
                 aux = aux.Direccion;
             }
 
             return string.Join(" - ", preparados);
         }
 
-        public void EliminarProceso(char proceso)
+        private void EliminarProceso(ColaPrioridades cola, char proceso)
         {
-            NodoPrioridades actual = colaResolver.DevolverFrente();
+            NodoPrioridades actual = cola.DevolverFrente();
             NodoPrioridades anterior = null;
 
             while (actual != null)
@@ -103,7 +139,7 @@ namespace Algoritmos_de_Planificacion_
                 {
                     if (anterior == null)
                     {
-                        colaResolver.Desencolar();
+                        cola.Desencolar();
                     }
                     else
                     {

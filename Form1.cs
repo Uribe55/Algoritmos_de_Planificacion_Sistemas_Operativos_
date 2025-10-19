@@ -34,6 +34,9 @@ namespace Algoritmos_de_Planificacion_
                 objetoCola.Encolar((int)Nud_Prioridad.Value, (int)Nud_T_CPU.Value, (int)Nud_T_Llegada.Value);
                 MostrarCola(objetoCola);
             }
+            Nud_Prioridad.Value = 1;
+            Nud_T_CPU.Value = 1;
+            Nud_T_Llegada.Value = 0;
         }
         public void MostrarCola(ColaPrioridades cola)
         {
