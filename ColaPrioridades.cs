@@ -69,5 +69,33 @@ namespace Algoritmos_de_Planificacion_
                 return false;
             }
         }
+        public ColaPrioridades ClonarCola()
+        {
+            ColaPrioridades nuevaCola = new ColaPrioridades();
+            nuevaCola.contador = this.contador;
+            NodoPrioridades actual = this.frente;
+            while (actual != null)
+            {
+                NodoPrioridades nodoClon = new NodoPrioridades();
+                nodoClon.Proceso = actual.Proceso; // Clonar la letra del proceso
+                nodoClon.Prioridad = actual.Prioridad;
+                nodoClon.TCpu = actual.TCpu;
+                nodoClon.TLlegada = actual.TLlegada;
+                nodoClon.Direccion = null;
+                if (nuevaCola.frente == null)
+                {
+                    nuevaCola.frente = nodoClon;
+                    nuevaCola.final = nodoClon;
+                }
+                else
+                {
+                    nuevaCola.final.Direccion = nodoClon;
+                    nuevaCola.final = nodoClon;
+                }
+
+                actual = actual.Direccion;
+            }
+            return nuevaCola;
+        }
     }
 }

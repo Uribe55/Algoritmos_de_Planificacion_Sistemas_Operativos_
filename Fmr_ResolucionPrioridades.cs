@@ -59,7 +59,6 @@ namespace Algoritmos_de_Planificacion_
             // Pasar los procesos cuyo tiempo de llegada <= contadorTiempo
             NodoPrioridades actual = colaInicial.DevolverFrente();
             List<NodoPrioridades> porMover = new List<NodoPrioridades>();
-
             while (actual != null)
             {
                 if (actual.TLlegada <= contadorTiempo)
@@ -68,7 +67,6 @@ namespace Algoritmos_de_Planificacion_
                 }
                 actual = actual.Direccion;
             }
-
             // Moverlos efectivamente
             foreach (var nodo in porMover)
             {
@@ -154,9 +152,10 @@ namespace Algoritmos_de_Planificacion_
 
         private void Btn_Volver_Click(object sender, EventArgs e)
         {
-            this.Hide();
-            Fmr_Prioridades fmr_Prioridades = new Fmr_Prioridades();
-            fmr_Prioridades.Show();
+            //this.Hide();
+            this.Close();
+            //Fmr_Prioridades fmr_Prioridades = new Fmr_Prioridades();
+            //fmr_Prioridades.Show();
         }
     }
 }
