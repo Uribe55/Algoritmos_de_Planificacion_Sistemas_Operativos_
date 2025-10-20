@@ -58,9 +58,21 @@ namespace Algoritmos_de_Planificacion_
 
         private void Btn_Resolver_Click(object sender, EventArgs e)
         {
-            this.Hide();
+            /*this.Hide();
             Fmr_ResolucionPrioridades fmr_ResolucionPrioridades = new Fmr_ResolucionPrioridades(objetoCola);
+            fmr_ResolucionPrioridades.Show();*/
+            ColaPrioridades colaParaSimular = objetoCola.ClonarCola();
+
+            Fmr_ResolucionPrioridades fmr_ResolucionPrioridades = new Fmr_ResolucionPrioridades(colaParaSimular);
             fmr_ResolucionPrioridades.Show();
+        }
+
+        private void btnLimpiar_Click(object sender, EventArgs e)
+        {
+            objetoCola = new ColaPrioridades();
+            Dtg_Procesos.Rows.Clear();
+            Nud_Prioridad.Value = 1;
+            Nud_T_CPU.Value = 1;
         }
 
         private void Rad_T_Llegada_CheckedChanged(object sender, EventArgs e)

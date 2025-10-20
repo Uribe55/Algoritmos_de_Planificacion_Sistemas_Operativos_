@@ -37,12 +37,13 @@
             this.Nud_T_Llegada = new System.Windows.Forms.NumericUpDown();
             this.Lbl_T_Llegada = new System.Windows.Forms.Label();
             this.Dtg_Procesos = new System.Windows.Forms.DataGridView();
-            this.Grp_Procesos = new System.Windows.Forms.GroupBox();
-            this.Btn_Resolver = new System.Windows.Forms.Button();
             this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Grp_Procesos = new System.Windows.Forms.GroupBox();
+            this.Btn_Resolver = new System.Windows.Forms.Button();
+            this.btnLimpiar = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.Nud_T_CPU)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Nud_Prioridad)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Nud_T_Llegada)).BeginInit();
@@ -61,7 +62,7 @@
             // 
             // Btn_Anadir
             // 
-            this.Btn_Anadir.Location = new System.Drawing.Point(92, 171);
+            this.Btn_Anadir.Location = new System.Drawing.Point(122, 175);
             this.Btn_Anadir.Name = "Btn_Anadir";
             this.Btn_Anadir.Size = new System.Drawing.Size(114, 53);
             this.Btn_Anadir.TabIndex = 2;
@@ -159,8 +160,34 @@
             this.Dtg_Procesos.Size = new System.Drawing.Size(434, 303);
             this.Dtg_Procesos.TabIndex = 9;
             // 
+            // Column1
+            // 
+            this.Column1.HeaderText = "Proceso";
+            this.Column1.Name = "Column1";
+            this.Column1.Width = 101;
+            // 
+            // Column2
+            // 
+            this.Column2.HeaderText = "T. CPU";
+            this.Column2.Name = "Column2";
+            this.Column2.Width = 95;
+            // 
+            // Column3
+            // 
+            this.Column3.HeaderText = "Prioridad";
+            this.Column3.Name = "Column3";
+            this.Column3.Width = 107;
+            // 
+            // Column4
+            // 
+            this.Column4.HeaderText = "T. LLegada";
+            this.Column4.Name = "Column4";
+            this.Column4.Visible = false;
+            this.Column4.Width = 127;
+            // 
             // Grp_Procesos
             // 
+            this.Grp_Procesos.Controls.Add(this.btnLimpiar);
             this.Grp_Procesos.Controls.Add(this.Nud_T_Llegada);
             this.Grp_Procesos.Controls.Add(this.Lbl_T_Llegada);
             this.Grp_Procesos.Controls.Add(this.Nud_Prioridad);
@@ -188,30 +215,15 @@
             this.Btn_Resolver.UseVisualStyleBackColor = true;
             this.Btn_Resolver.Click += new System.EventHandler(this.Btn_Resolver_Click);
             // 
-            // Column1
+            // btnLimpiar
             // 
-            this.Column1.HeaderText = "Proceso";
-            this.Column1.Name = "Column1";
-            this.Column1.Width = 101;
-            // 
-            // Column2
-            // 
-            this.Column2.HeaderText = "T. CPU";
-            this.Column2.Name = "Column2";
-            this.Column2.Width = 95;
-            // 
-            // Column3
-            // 
-            this.Column3.HeaderText = "Prioridad";
-            this.Column3.Name = "Column3";
-            this.Column3.Width = 107;
-            // 
-            // Column4
-            // 
-            this.Column4.HeaderText = "T. LLegada";
-            this.Column4.Name = "Column4";
-            this.Column4.Visible = false;
-            this.Column4.Width = 127;
+            this.btnLimpiar.Location = new System.Drawing.Point(6, 175);
+            this.btnLimpiar.Name = "btnLimpiar";
+            this.btnLimpiar.Size = new System.Drawing.Size(114, 53);
+            this.btnLimpiar.TabIndex = 9;
+            this.btnLimpiar.Text = "Limpiar";
+            this.btnLimpiar.UseVisualStyleBackColor = true;
+            this.btnLimpiar.Click += new System.EventHandler(this.btnLimpiar_Click);
             // 
             // Fmr_Prioridades
             // 
@@ -252,6 +264,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
+        private System.Windows.Forms.Button btnLimpiar;
     }
 }
 

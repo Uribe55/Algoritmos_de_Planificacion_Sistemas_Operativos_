@@ -21,7 +21,7 @@ namespace Algoritmos_de_Planificacion_
             colaInicial = objeto;
             colaListos = new ColaPrioridades();
             resultados = new List<ResultadoProceso>();
-            contadorTiempo = 1; // 🔹 Inicia la ejecución en t = 1
+            contadorTiempo = 0; // 🔹 Inicia la ejecución en t = 1
         }
 
         private void Fmr_ResolucionPrioridades_Load(object sender, EventArgs e)
@@ -41,8 +41,22 @@ namespace Algoritmos_de_Planificacion_
             Dtg_Resultados.Columns.Add("T_retorno", "Tiempo de Retorno");
 
             // 🔹 CPU ociosa inicial en t=0 (solo estética)
-            Dtg_Resolucion.Rows.Add("0", "⌀", "");
-
+            //Dtg_Resolucion.Rows.Add("0", "⌀", "");
+            MoverProcesosListos();
+            if (!colaListos.ColaVacia())
+            {
+                NodoPrioridades procesoEnT0 = BuscarMenorPrioridad(colaListos);
+                string preparados = ObtenerColaPreparados(colaListos, procesoEnT0.Proceso);
+                Dtg_Resolucion.Rows.Add(contadorTiempo.ToString(), procesoEnT0.Proceso.ToString() + procesoEnT0.TCpu.ToString(), preparados);
+                procesoEnT0.TCpu--;
+                contadorTiempo++; // AHORA contadorTiempo es 1
+            }
+            else
+            {
+                // CPU Ociosa en T=0
+                Dtg_Resolucion.Rows.Add(contadorTiempo.ToString(), "⌀", "");
+                contadorTiempo = 1;
+            }
             Simular();
             MostrarResultados();
         }
@@ -77,7 +91,7 @@ namespace Algoritmos_de_Planificacion_
             while (actual != null)
             {
                 // 🔹 ahora solo se mueven si TLlegada < contadorTiempo (ya pasó el instante)
-                if (actual.TLlegada < contadorTiempo)
+                if (actual.TLlegada <= contadorTiempo)
                     porMover.Add(actual);
 
                 actual = actual.Direccion;
@@ -112,10 +126,24 @@ namespace Algoritmos_de_Planificacion_
         private void EjecutarProceso(NodoPrioridades proceso)
         {
             int inicioEjecucion = contadorTiempo;
+            int tCPurestante = proceso.TCpu - 1;
+            int unidadesARegistrar;
+            // Asumiendo que A siempre es el de mayor prioridad inicial (para T=0)
+            int tCpuInicial = proceso.TCpu;
+            if (proceso.Proceso == 'A' && inicioEjecucion == 0)
+            {
+                // Se ejecutó en T=0, por lo que solo quedan (TCpu - 1) unidades
+                unidadesARegistrar = proceso.TCpu - 1;
+            }
+            else
+            {
+                // Es un proceso que inicia su ejecución en T > 0, o es el primer proceso y T=0 no lo registró
+                // (pero esto ya se gestionó en Load)
+                unidadesARegistrar = proceso.TCpu;
+            }
 
             for (int i = proceso.TCpu; i > 0; i--)
             {
-                // Durante ejecución, podrían llegar otros
                 MoverProcesosListos();
 
                 string ejecucion = proceso.Proceso.ToString() + i;
@@ -124,9 +152,8 @@ namespace Algoritmos_de_Planificacion_
                 Dtg_Resolucion.Rows.Add(contadorTiempo.ToString(), ejecucion, preparados);
                 contadorTiempo++;
             }
-
-            // Proceso terminado
-            int fin = contadorTiempo;
+            //Proceso terminado
+            int fin = contadorTiempo; // 'contadorTiempo' es el tiempo de finalización (el inicio del siguiente ciclo)
             int tiempoRetorno = fin - proceso.TLlegada;
             int tiempoEspera = tiempoRetorno - proceso.TCpu;
 
@@ -140,7 +167,6 @@ namespace Algoritmos_de_Planificacion_
             // Eliminar el proceso ejecutado de la cola
             EliminarProceso(colaListos, proceso.Proceso);
         }
-
         private string ObtenerColaPreparados(ColaPrioridades cola, char procesoActual)
         {
             List<string> preparados = new List<string>();
@@ -180,14 +206,15 @@ namespace Algoritmos_de_Planificacion_
         {
             foreach (var r in resultados)
             {
-                if (r.Proceso == 'A')
+                /*if (r.Proceso == 'A')
                 {
                     Dtg_Resultados.Rows.Add(r.Proceso, r.TiempoEspera - 1, r.TiempoRetorno - 1);
                 }
                 else
                 {
                     Dtg_Resultados.Rows.Add(r.Proceso, r.TiempoEspera, r.TiempoRetorno);
-                }
+                }*/
+                Dtg_Resultados.Rows.Add(r.Proceso, r.TiempoEspera, r.TiempoRetorno);
             }
 
             // Promedios
@@ -199,9 +226,10 @@ namespace Algoritmos_de_Planificacion_
 
         private void Btn_Volver_Click(object sender, EventArgs e)
         {
-            this.Hide();
+            /*this.Hide();
             Fmr_Prioridades fmr_Prioridades = new Fmr_Prioridades();
-            fmr_Prioridades.Show();
+            fmr_Prioridades.Show();*/
+            this.Close();
         }
     }
 
