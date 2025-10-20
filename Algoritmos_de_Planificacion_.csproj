@@ -46,7 +46,14 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Cola.cs" />
     <Compile Include="ColaPrioridades.cs" />
+    <Compile Include="Fmr_FCFS.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Fmr_FCFS.Designer.cs">
+      <DependentUpon>Fmr_FCFS.cs</DependentUpon>
+    </Compile>
     <Compile Include="Fmr_ResolucionPrioridades.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -59,9 +66,13 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="Nodo.cs" />
     <Compile Include="NodoPrioridades.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Fmr_FCFS.resx">
+      <DependentUpon>Fmr_FCFS.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Fmr_ResolucionPrioridades.resx">
       <DependentUpon>Fmr_ResolucionPrioridades.cs</DependentUpon>
     </EmbeddedResource>
