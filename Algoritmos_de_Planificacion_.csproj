@@ -60,6 +60,12 @@
     <Compile Include="Fmr_ResolucionPrioridades.Designer.cs">
       <DependentUpon>Fmr_ResolucionPrioridades.cs</DependentUpon>
     </Compile>
+    <Compile Include="Fmr_Seleccion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Fmr_Seleccion.Designer.cs">
+      <DependentUpon>Fmr_Seleccion.cs</DependentUpon>
+    </Compile>
     <Compile Include="Fmr_SJF.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -87,6 +93,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Fmr_ResolucionPrioridades.resx">
       <DependentUpon>Fmr_ResolucionPrioridades.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Fmr_Seleccion.resx">
+      <DependentUpon>Fmr_Seleccion.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Fmr_SJF.resx">
       <DependentUpon>Fmr_SJF.cs</DependentUpon>
