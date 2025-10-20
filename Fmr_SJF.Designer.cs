@@ -28,6 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Fmr_SJF));
             this.Btn_Resolver = new System.Windows.Forms.Button();
             this.Grp_Procesos = new System.Windows.Forms.GroupBox();
             this.Nud_T_Llegada = new System.Windows.Forms.NumericUpDown();
@@ -41,6 +43,8 @@
             this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Btn_Back = new System.Windows.Forms.Button();
+            this.imageList1 = new System.Windows.Forms.ImageList(this.components);
             this.Grp_Procesos.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Nud_T_Llegada)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Nud_T_CPU)).BeginInit();
@@ -59,6 +63,7 @@
             // 
             // Grp_Procesos
             // 
+            this.Grp_Procesos.Controls.Add(this.Btn_Back);
             this.Grp_Procesos.Controls.Add(this.Nud_T_Llegada);
             this.Grp_Procesos.Controls.Add(this.Lbl_T_Llegada);
             this.Grp_Procesos.Controls.Add(this.Nud_T_CPU);
@@ -179,6 +184,25 @@
             this.Column4.Visible = false;
             this.Column4.Width = 127;
             // 
+            // Btn_Back
+            // 
+            this.Btn_Back.ImageIndex = 0;
+            this.Btn_Back.ImageList = this.imageList1;
+            this.Btn_Back.Location = new System.Drawing.Point(19, 117);
+            this.Btn_Back.Name = "Btn_Back";
+            this.Btn_Back.Size = new System.Drawing.Size(39, 37);
+            this.Btn_Back.TabIndex = 18;
+            this.Btn_Back.UseVisualStyleBackColor = true;
+            this.Btn_Back.Click += new System.EventHandler(this.Btn_Back_Click);
+            // 
+            // imageList1
+            // 
+            this.imageList1.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imageList1.ImageStream")));
+            this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
+            this.imageList1.Images.SetKeyName(0, "icons8-back-32.png");
+            this.imageList1.Images.SetKeyName(1, "icons8-back-64.png");
+            this.imageList1.Images.SetKeyName(2, "icons8-back-96.png");
+            // 
             // Fmr_SJF
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 20F);
@@ -216,5 +240,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
+        private System.Windows.Forms.Button Btn_Back;
+        private System.Windows.Forms.ImageList imageList1;
     }
 }

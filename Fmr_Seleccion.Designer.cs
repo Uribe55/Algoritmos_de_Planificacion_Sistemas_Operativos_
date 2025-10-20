@@ -35,7 +35,7 @@
             // 
             // Cbo_Seleccion
             // 
-            this.Cbo_Seleccion.AllowDrop = true;
+            this.Cbo_Seleccion.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.Cbo_Seleccion.FormattingEnabled = true;
             this.Cbo_Seleccion.Items.AddRange(new object[] {
             "Prioridades",

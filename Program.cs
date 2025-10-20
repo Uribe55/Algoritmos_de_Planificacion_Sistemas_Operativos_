@@ -16,7 +16,7 @@ namespace Algoritmos_de_Planificacion_
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Fmr_Prioridades());
+            Application.Run(new Fmr_Seleccion());
         }
     }
 }
