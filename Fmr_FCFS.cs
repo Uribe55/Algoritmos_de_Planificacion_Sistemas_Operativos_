@@ -62,17 +62,29 @@ namespace Algoritmos_de_Planificacion_
 
         private void Rad_T_Llegada_CheckedChanged(object sender, EventArgs e)
         {
-            if (Rad_T_Llegada.Checked)
+            try
             {
-                Lbl_T_Llegada.Visible = true;
-                Nud_T_Llegada.Visible = true;
-                Dtg_Procesos.Columns[3].Visible = true;
+                if (objetoCola.ColaVacia())
+                {
+                    throw new Exception("La cola esta vacia...");
+                }
+
+                if (Rad_T_Llegada.Checked)
+                {
+                    Lbl_T_Llegada.Visible = true;
+                    Nud_T_Llegada.Visible = true;
+                    Dtg_Procesos.Columns[3].Visible = true;
+                }
+                else
+                {
+                    Lbl_T_Llegada.Visible = false;
+                    Nud_T_Llegada.Visible = false;
+                    Dtg_Procesos.Columns[3].Visible = false;
+                }
             }
-            else
+            catch (Exception ex)
             {
-                Lbl_T_Llegada.Visible = false;
-                Nud_T_Llegada.Visible = false;
-                Dtg_Procesos.Columns[3].Visible = false;
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }

@@ -32,8 +32,6 @@
             this.Grp_Procesos = new System.Windows.Forms.GroupBox();
             this.Nud_T_Llegada = new System.Windows.Forms.NumericUpDown();
             this.Lbl_T_Llegada = new System.Windows.Forms.Label();
-            this.Nud_Prioridad = new System.Windows.Forms.NumericUpDown();
-            this.Lbl_Prioridad = new System.Windows.Forms.Label();
             this.Nud_T_CPU = new System.Windows.Forms.NumericUpDown();
             this.Rad_T_Llegada = new System.Windows.Forms.RadioButton();
             this.Btn_Anadir = new System.Windows.Forms.Button();
@@ -45,7 +43,6 @@
             this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Grp_Procesos.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Nud_T_Llegada)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.Nud_Prioridad)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Nud_T_CPU)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Dtg_Procesos)).BeginInit();
             this.SuspendLayout();
@@ -65,8 +62,6 @@
             // 
             this.Grp_Procesos.Controls.Add(this.Nud_T_Llegada);
             this.Grp_Procesos.Controls.Add(this.Lbl_T_Llegada);
-            this.Grp_Procesos.Controls.Add(this.Nud_Prioridad);
-            this.Grp_Procesos.Controls.Add(this.Lbl_Prioridad);
             this.Grp_Procesos.Controls.Add(this.Nud_T_CPU);
             this.Grp_Procesos.Controls.Add(this.Rad_T_Llegada);
             this.Grp_Procesos.Controls.Add(this.Btn_Anadir);
@@ -81,7 +76,7 @@
             // 
             // Nud_T_Llegada
             // 
-            this.Nud_T_Llegada.Location = new System.Drawing.Point(122, 126);
+            this.Nud_T_Llegada.Location = new System.Drawing.Point(122, 90);
             this.Nud_T_Llegada.Name = "Nud_T_Llegada";
             this.Nud_T_Llegada.Size = new System.Drawing.Size(84, 27);
             this.Nud_T_Llegada.TabIndex = 8;
@@ -90,38 +85,12 @@
             // Lbl_T_Llegada
             // 
             this.Lbl_T_Llegada.AutoSize = true;
-            this.Lbl_T_Llegada.Location = new System.Drawing.Point(15, 128);
+            this.Lbl_T_Llegada.Location = new System.Drawing.Point(15, 92);
             this.Lbl_T_Llegada.Name = "Lbl_T_Llegada";
             this.Lbl_T_Llegada.Size = new System.Drawing.Size(101, 22);
             this.Lbl_T_Llegada.TabIndex = 7;
             this.Lbl_T_Llegada.Text = "T. Llegada:";
             this.Lbl_T_Llegada.Visible = false;
-            // 
-            // Nud_Prioridad
-            // 
-            this.Nud_Prioridad.Location = new System.Drawing.Point(122, 61);
-            this.Nud_Prioridad.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.Nud_Prioridad.Name = "Nud_Prioridad";
-            this.Nud_Prioridad.Size = new System.Drawing.Size(84, 27);
-            this.Nud_Prioridad.TabIndex = 6;
-            this.Nud_Prioridad.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            // 
-            // Lbl_Prioridad
-            // 
-            this.Lbl_Prioridad.AutoSize = true;
-            this.Lbl_Prioridad.Location = new System.Drawing.Point(29, 63);
-            this.Lbl_Prioridad.Name = "Lbl_Prioridad";
-            this.Lbl_Prioridad.Size = new System.Drawing.Size(87, 22);
-            this.Lbl_Prioridad.TabIndex = 5;
-            this.Lbl_Prioridad.Text = "Prioridad:";
             // 
             // Nud_T_CPU
             // 
@@ -143,7 +112,7 @@
             // Rad_T_Llegada
             // 
             this.Rad_T_Llegada.AutoSize = true;
-            this.Rad_T_Llegada.Location = new System.Drawing.Point(66, 94);
+            this.Rad_T_Llegada.Location = new System.Drawing.Point(66, 58);
             this.Rad_T_Llegada.Name = "Rad_T_Llegada";
             this.Rad_T_Llegada.Size = new System.Drawing.Size(114, 26);
             this.Rad_T_Llegada.TabIndex = 3;
@@ -221,14 +190,13 @@
             this.Controls.Add(this.Grp_Procesos);
             this.Controls.Add(this.Dtg_Procesos);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.Margin = new System.Windows.Forms.Padding(5);
             this.Name = "Fmr_FCFS";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FCFS";
             this.Grp_Procesos.ResumeLayout(false);
             this.Grp_Procesos.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Nud_T_Llegada)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.Nud_Prioridad)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Nud_T_CPU)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Dtg_Procesos)).EndInit();
             this.ResumeLayout(false);
@@ -241,8 +209,6 @@
         private System.Windows.Forms.GroupBox Grp_Procesos;
         private System.Windows.Forms.NumericUpDown Nud_T_Llegada;
         private System.Windows.Forms.Label Lbl_T_Llegada;
-        private System.Windows.Forms.NumericUpDown Nud_Prioridad;
-        private System.Windows.Forms.Label Lbl_Prioridad;
         private System.Windows.Forms.NumericUpDown Nud_T_CPU;
         private System.Windows.Forms.RadioButton Rad_T_Llegada;
         private System.Windows.Forms.Button Btn_Anadir;
