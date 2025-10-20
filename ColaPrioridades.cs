@@ -72,6 +72,7 @@ namespace Algoritmos_de_Planificacion_
         public ColaPrioridades ClonarCola()
         {
             ColaPrioridades nuevaCola = new ColaPrioridades();
+            // Clonamos el contador para mantener el índice de la letra del proceso correcto.
             nuevaCola.contador = this.contador;
             NodoPrioridades actual = this.frente;
             while (actual != null)
@@ -82,6 +83,8 @@ namespace Algoritmos_de_Planificacion_
                 nodoClon.TCpu = actual.TCpu;
                 nodoClon.TLlegada = actual.TLlegada;
                 nodoClon.Direccion = null;
+
+                // Añadir el nodo clonado al final de la nueva cola
                 if (nuevaCola.frente == null)
                 {
                     nuevaCola.frente = nodoClon;

@@ -62,7 +62,7 @@
             // 
             // Btn_Anadir
             // 
-            this.Btn_Anadir.Location = new System.Drawing.Point(123, 171);
+            this.Btn_Anadir.Location = new System.Drawing.Point(122, 175);
             this.Btn_Anadir.Name = "Btn_Anadir";
             this.Btn_Anadir.Size = new System.Drawing.Size(114, 53);
             this.Btn_Anadir.TabIndex = 2;
@@ -217,7 +217,7 @@
             // 
             // btnLimpiar
             // 
-            this.btnLimpiar.Location = new System.Drawing.Point(3, 171);
+            this.btnLimpiar.Location = new System.Drawing.Point(6, 175);
             this.btnLimpiar.Name = "btnLimpiar";
             this.btnLimpiar.Size = new System.Drawing.Size(114, 53);
             this.btnLimpiar.TabIndex = 9;
