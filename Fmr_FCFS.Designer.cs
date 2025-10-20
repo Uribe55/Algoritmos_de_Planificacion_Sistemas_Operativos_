@@ -124,6 +124,7 @@
             this.Rad_T_Llegada.TabStop = true;
             this.Rad_T_Llegada.Text = "T. Llegada";
             this.Rad_T_Llegada.UseVisualStyleBackColor = true;
+            this.Rad_T_Llegada.CheckedChanged += new System.EventHandler(this.Rad_T_Llegada_CheckedChanged_1);
             // 
             // Btn_Anadir
             // 

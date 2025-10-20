@@ -60,6 +60,7 @@
             this.Btn_Resolver.TabIndex = 17;
             this.Btn_Resolver.Text = "Resolver";
             this.Btn_Resolver.UseVisualStyleBackColor = true;
+            this.Btn_Resolver.Click += new System.EventHandler(this.Btn_Resolver_Click_1);
             // 
             // Grp_Procesos
             // 
@@ -123,6 +124,7 @@
             this.Rad_T_Llegada.TabStop = true;
             this.Rad_T_Llegada.Text = "T. Llegada";
             this.Rad_T_Llegada.UseVisualStyleBackColor = true;
+            this.Rad_T_Llegada.CheckedChanged += new System.EventHandler(this.Rad_T_Llegada_CheckedChanged_1);
             // 
             // Btn_Anadir
             // 

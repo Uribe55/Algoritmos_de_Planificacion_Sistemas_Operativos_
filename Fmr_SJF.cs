@@ -53,13 +53,6 @@ namespace Algoritmos_de_Planificacion_
             }
         }
 
-        private void Btn_Resolver_Click(object sender, EventArgs e)
-        {
-            this.Hide();
-            //Fmr_ResolucionPrioridades fmr_ResolucionPrioridades = new Fmr_ResolucionPrioridades(objetoCola);
-            //fmr_ResolucionPrioridades.Show();
-        }
-
         private void Btn_Back_Click(object sender, EventArgs e)
         {
             this.Hide();
@@ -67,7 +60,7 @@ namespace Algoritmos_de_Planificacion_
             fmr_Seleccion.Show();
         }
 
-        private void Rad_T_Llegada_CheckedChanged(object sender, EventArgs e)
+        private void Btn_Resolver_Click_1(object sender, EventArgs e)
         {
             try
             {
@@ -76,22 +69,29 @@ namespace Algoritmos_de_Planificacion_
                     throw new Exception("La cola esta vacia...");
                 }
 
-                if (Rad_T_Llegada.Checked)
-                {
-                    Lbl_T_Llegada.Visible = true;
-                    Nud_T_Llegada.Visible = true;
-                    Dtg_Procesos.Columns[3].Visible = true;
-                }
-                else
-                {
-                    Lbl_T_Llegada.Visible = false;
-                    Nud_T_Llegada.Visible = false;
-                    Dtg_Procesos.Columns[3].Visible = false;
-                }
+                this.Hide();
+                //Fmr_ResolucionPrioridades fmr_ResolucionPrioridades = new Fmr_ResolucionPrioridades(objetoCola);
+                //fmr_ResolucionPrioridades.Show();
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void Rad_T_Llegada_CheckedChanged_1(object sender, EventArgs e)
+        {
+            if (Rad_T_Llegada.Checked)
+            {
+                Lbl_T_Llegada.Visible = true;
+                Nud_T_Llegada.Visible = true;
+                Dtg_Procesos.Columns[3].Visible = true;
+            }
+            else
+            {
+                Lbl_T_Llegada.Visible = false;
+                Nud_T_Llegada.Visible = false;
+                Dtg_Procesos.Columns[3].Visible = false;
             }
         }
     }
