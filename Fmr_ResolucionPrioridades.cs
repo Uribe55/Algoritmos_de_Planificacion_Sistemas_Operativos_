@@ -87,7 +87,6 @@ namespace Algoritmos_de_Planificacion_
         {
             NodoPrioridades actual = colaInicial.DevolverFrente();
             List<NodoPrioridades> porMover = new List<NodoPrioridades>();
-
             while (actual != null)
             {
                 // 🔹 ahora solo se mueven si TLlegada < contadorTiempo (ya pasó el instante)

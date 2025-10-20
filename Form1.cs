@@ -65,6 +65,16 @@ namespace Algoritmos_de_Planificacion_
 
             Fmr_ResolucionPrioridades fmr_ResolucionPrioridades = new Fmr_ResolucionPrioridades(colaParaSimular);
             fmr_ResolucionPrioridades.Show();
+            /*Fmr_ResolucionPrioridades fmr_ResolucionPrioridades = new Fmr_ResolucionPrioridades(objetoCola);
+            fmr_ResolucionPrioridades.Show();*/
+        }
+
+        private void btnLimpiar_Click(object sender, EventArgs e)
+        {
+            objetoCola = new ColaPrioridades();
+            Dtg_Procesos.Rows.Clear();
+            Nud_Prioridad.Value = 1;
+            Nud_T_CPU.Value = 1;
         }
 
         private void btnLimpiar_Click(object sender, EventArgs e)
