@@ -42,8 +42,8 @@
             this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Grp_Procesos = new System.Windows.Forms.GroupBox();
-            this.Btn_Resolver = new System.Windows.Forms.Button();
             this.btnLimpiar = new System.Windows.Forms.Button();
+            this.Btn_Resolver = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.Nud_T_CPU)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Nud_Prioridad)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Nud_T_Llegada)).BeginInit();
@@ -204,6 +204,16 @@
             this.Grp_Procesos.TabStop = false;
             this.Grp_Procesos.Text = "Procesos";
             // 
+            // btnLimpiar
+            // 
+            this.btnLimpiar.Location = new System.Drawing.Point(6, 175);
+            this.btnLimpiar.Name = "btnLimpiar";
+            this.btnLimpiar.Size = new System.Drawing.Size(114, 53);
+            this.btnLimpiar.TabIndex = 9;
+            this.btnLimpiar.Text = "Limpiar";
+            this.btnLimpiar.UseVisualStyleBackColor = true;
+            this.btnLimpiar.Click += new System.EventHandler(this.btnLimpiar_Click_1);
+            // 
             // Btn_Resolver
             // 
             this.Btn_Resolver.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -214,16 +224,6 @@
             this.Btn_Resolver.Text = "Resolver";
             this.Btn_Resolver.UseVisualStyleBackColor = true;
             this.Btn_Resolver.Click += new System.EventHandler(this.Btn_Resolver_Click);
-            // 
-            // btnLimpiar
-            // 
-            this.btnLimpiar.Location = new System.Drawing.Point(6, 175);
-            this.btnLimpiar.Name = "btnLimpiar";
-            this.btnLimpiar.Size = new System.Drawing.Size(114, 53);
-            this.btnLimpiar.TabIndex = 9;
-            this.btnLimpiar.Text = "Limpiar";
-            this.btnLimpiar.UseVisualStyleBackColor = true;
-            this.btnLimpiar.Click += new System.EventHandler(this.btnLimpiar_Click);
             // 
             // Fmr_Prioridades
             // 

@@ -77,7 +77,7 @@ namespace Algoritmos_de_Planificacion_
             Nud_T_CPU.Value = 1;
         }
 
-        private void btnLimpiar_Click(object sender, EventArgs e)
+        private void btnLimpiar_Click_1(object sender, EventArgs e)
         {
             objetoCola = new ColaPrioridades();
             Dtg_Procesos.Rows.Clear();

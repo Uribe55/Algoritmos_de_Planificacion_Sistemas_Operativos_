@@ -1,242 +1,351 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Windows.Forms;
+﻿    using System;
+    using System.Collections.Generic;
+    using System.Data;
+    using System.Linq;
+    using System.Windows.Forms;
+    using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
-namespace Algoritmos_de_Planificacion_
-{
-    public partial class Fmr_ResolucionPrioridades : Form
+    namespace Algoritmos_de_Planificacion_
     {
-        ColaPrioridades colaInicial;   // Cola original con tiempos de llegada
-        ColaPrioridades colaListos;    // Cola de procesos listos
-        int contadorTiempo;
-
-        // Lista para resultados finales
-        List<ResultadoProceso> resultados;
-
-        public Fmr_ResolucionPrioridades(ColaPrioridades objeto)
+        public partial class Fmr_ResolucionPrioridades : Form
         {
-            InitializeComponent();
-            colaInicial = objeto;
-            colaListos = new ColaPrioridades();
-            resultados = new List<ResultadoProceso>();
-            contadorTiempo = 0; // 🔹 Inicia la ejecución en t = 1
-        }
+            ColaPrioridades colaInicial;   // Cola original con tiempos de llegada
+            ColaPrioridades colaListos;    // Cola de procesos listos
+            int contadorTiempo;
 
-        private void Fmr_ResolucionPrioridades_Load(object sender, EventArgs e)
-        {
-            // DataGrid de simulación paso a paso
-            Dtg_Resolucion.Rows.Clear();
-            Dtg_Resolucion.Columns.Clear();
-            Dtg_Resolucion.Columns.Add("Tiempo", "Tiempo");
-            Dtg_Resolucion.Columns.Add("Ejecucion", "Ejecución");
-            Dtg_Resolucion.Columns.Add("Preparado", "Preparado");
+            // Lista para resultados finales
+            List<ResultadoProceso> resultados;
+            // 💡 NUEVA VARIABLE: Guarda los procesos originales (antes de ser consumidos) para consulta.
+            List<NodoPrioridades> procesosOriginales;
+            NodoPrioridades procesoEjecutando;
 
-            // DataGrid de resultados finales
-            Dtg_Resultados.Rows.Clear();
-            Dtg_Resultados.Columns.Clear();
-            Dtg_Resultados.Columns.Add("Proceso", "Proceso");
-            Dtg_Resultados.Columns.Add("T_espera", "Tiempo de Espera");
-            Dtg_Resultados.Columns.Add("T_retorno", "Tiempo de Retorno");
-
-            // 🔹 CPU ociosa inicial en t=0 (solo estética)
-            //Dtg_Resolucion.Rows.Add("0", "⌀", "");
-            MoverProcesosListos();
-            if (!colaListos.ColaVacia())
+            public Fmr_ResolucionPrioridades(ColaPrioridades objeto)
             {
-                NodoPrioridades procesoEnT0 = BuscarMenorPrioridad(colaListos);
-                string preparados = ObtenerColaPreparados(colaListos, procesoEnT0.Proceso);
-                Dtg_Resolucion.Rows.Add(contadorTiempo.ToString(), procesoEnT0.Proceso.ToString() + procesoEnT0.TCpu.ToString(), preparados);
-                procesoEnT0.TCpu--;
-                contadorTiempo++; // AHORA contadorTiempo es 1
-            }
-            else
-            {
-                // CPU Ociosa en T=0
-                Dtg_Resolucion.Rows.Add(contadorTiempo.ToString(), "⌀", "");
-                contadorTiempo = 1;
-            }
-            Simular();
-            MostrarResultados();
-        }
+                InitializeComponent();
+                colaInicial = objeto;
+                colaListos = new ColaPrioridades();
+                resultados = new List<ResultadoProceso>();
+                procesosOriginales = new List<NodoPrioridades>();
+                procesoEjecutando = null;
 
-        private void Simular()
-        {
-            // Mientras haya procesos por llegar o listos
-            while (!colaInicial.ColaVacia() || !colaListos.ColaVacia())
-            {
-                // Mover procesos que ya llegaron
-                MoverProcesosListos();
-
-                if (!colaListos.ColaVacia())
+                // Guardar copia de los procesos originales
+                NodoPrioridades actual = colaInicial.DevolverFrente();
+                while (actual != null)
                 {
-                    NodoPrioridades menor = BuscarMenorPrioridad(colaListos);
-                    EjecutarProceso(menor);
+                    // Clonamos para evitar modificar el nodo original que se está pasando al formulario.
+                    procesosOriginales.Add(new NodoPrioridades
+                    {
+                        Proceso = actual.Proceso,
+                        Prioridad = actual.Prioridad,
+                        TCpu = actual.TCpu,
+                        TLlegada = actual.TLlegada
+                    });
+                    actual = actual.Direccion;
                 }
-                else
+            }
+
+            private void Fmr_ResolucionPrioridades_Load(object sender, EventArgs e)
+            {
+                // DataGrid de simulación paso a paso
+                Dtg_Resolucion.Rows.Clear();
+                Dtg_Resolucion.Columns.Clear();
+                Dtg_Resolucion.Columns.Add("Tiempo", "Tiempo");
+                Dtg_Resolucion.Columns.Add("Ejecucion", "Ejecución");
+                Dtg_Resolucion.Columns.Add("Preparado", "Preparado");
+
+                // DataGrid de resultados finales
+                Dtg_Resultados.Rows.Clear();
+                Dtg_Resultados.Columns.Clear();
+                Dtg_Resultados.Columns.Add("Proceso", "Proceso");
+                Dtg_Resultados.Columns.Add("T_espera", "Tiempo de Espera");
+                Dtg_Resultados.Columns.Add("T_retorno", "Tiempo de Retorno");
+                contadorTiempo = 0;
+                // 🔹 CPU ociosa inicial en t=0 (solo estética)  
+                Simular();
+                MostrarResultados();
+            }
+
+            private void Simular()
+            {
+                MoverProcesosListos();
+                if (procesoEjecutando == null && !colaListos.ColaVacia())
                 {
-                    // CPU ociosa
-                    Dtg_Resolucion.Rows.Add(contadorTiempo.ToString(), "⌀", "");
+                    DecidirProcesoAEjecutar();
+                }
+                string preparadosInicial = ObtenerColaPreparados();
+                Dtg_Resolucion.Rows.Add("0", "⌀", preparadosInicial);
+
+                contadorTiempo = 1;
+
+                // Mientras haya procesos por llegar o listos
+                while (!colaInicial.ColaVacia() || !colaListos.ColaVacia() || procesoEjecutando != null)
+                {
+                    // Mover procesos que ya llegaron
+                    MoverProcesosListos();
+                    if (procesoEjecutando == null && !colaListos.ColaVacia())
+                    {
+                        DecidirProcesoAEjecutar();
+                    }
+
+                    EjecutarProceso();
+
                     contadorTiempo++;
                 }
             }
-        }
-
-        private void MoverProcesosListos()
-        {
-            NodoPrioridades actual = colaInicial.DevolverFrente();
-            List<NodoPrioridades> porMover = new List<NodoPrioridades>();
-            while (actual != null)
+            private void DecidirProcesoAEjecutar()
             {
-                // 🔹 ahora solo se mueven si TLlegada < contadorTiempo (ya pasó el instante)
-                if (actual.TLlegada <= contadorTiempo)
-                    porMover.Add(actual);
-
-                actual = actual.Direccion;
-            }
-
-            foreach (var nodo in porMover)
+            if (!colaListos.ColaVacia())
             {
-                colaListos.Encolar(nodo.Prioridad, nodo.TCpu, nodo.TLlegada);
-                EliminarProceso(colaInicial, nodo.Proceso);
-            }
-        }
+                NodoPrioridades mejorProceso = BuscarMejorPrioridad();
 
-        private NodoPrioridades BuscarMenorPrioridad(ColaPrioridades cola)
-        {
-            NodoPrioridades actual = cola.DevolverFrente();
-            NodoPrioridades menor = actual;
-            int minimo = actual.Prioridad;
-
-            while (actual != null)
-            {
-                if (actual.Prioridad < minimo)
+                if (mejorProceso != null)
                 {
-                    minimo = actual.Prioridad;
-                    menor = actual;
-                }
-                actual = actual.Direccion;
-            }
+                    // Clonamos el mejor proceso para ponerlo en ejecucion
+                    procesoEjecutando = new NodoPrioridades()
+                    {
+                        Proceso = mejorProceso.Proceso,
+                        Prioridad = mejorProceso.Prioridad,
+                        TCpu = mejorProceso.TCpu,
+                        TLlegada = mejorProceso.TLlegada
+                    };
 
-            return menor;
+                    EliminarProceso(colaListos, mejorProceso.Proceso);
+                }
+            }
         }
 
-        private void EjecutarProceso(NodoPrioridades proceso)
-        {
-            int inicioEjecucion = contadorTiempo;
-            int tCPurestante = proceso.TCpu - 1;
-            int unidadesARegistrar;
-            // Asumiendo que A siempre es el de mayor prioridad inicial (para T=0)
-            int tCpuInicial = proceso.TCpu;
-            if (proceso.Proceso == 'A' && inicioEjecucion == 0)
+            private void MoverProcesosListos()
             {
-                // Se ejecutó en T=0, por lo que solo quedan (TCpu - 1) unidades
-                unidadesARegistrar = proceso.TCpu - 1;
+
+                bool seMovioAlguno;
+                do
+                {
+                    seMovioAlguno = false;
+                    NodoPrioridades actual = colaInicial.DevolverFrente();
+
+                    while (actual != null)
+                    {
+                        // Verificar si el proceso debe moverse (llegó en tiempo anterior o igual)
+                        if (actual.TLlegada <= contadorTiempo)
+                        {
+                            // Clonar el proceso
+                            NodoPrioridades nodoClon = new NodoPrioridades()
+                            {
+                                Proceso = actual.Proceso,
+                                Prioridad = actual.Prioridad,
+                                TCpu = actual.TCpu,
+                                TLlegada = actual.TLlegada
+                            };
+
+                            // Agregar a colaListos
+                            colaListos.Encolar(nodoClon);
+
+                            // Marcar para eliminar
+                            seMovioAlguno = true;
+                            break; // Salir y reiniciar la búsqueda
+                        }
+                        actual = actual.Direccion;
+                    }
+
+                    // Si se movió un proceso, eliminarlo de colaInicial
+                    if (seMovioAlguno)
+                    {
+                        EliminarPrimerProcesoQueCumpleCondicion();
+                    }
+                } while (seMovioAlguno);
             }
-            else
+            private void EliminarPrimerProcesoQueCumpleCondicion()
             {
-                // Es un proceso que inicia su ejecución en T > 0, o es el primer proceso y T=0 no lo registró
-                // (pero esto ya se gestionó en Load)
-                unidadesARegistrar = proceso.TCpu;
+                NodoPrioridades actual = colaInicial.DevolverFrente();
+                NodoPrioridades anterior = null;
+
+                while (actual != null)
+                {
+                    if (actual.TLlegada <= contadorTiempo)
+                    {
+                        if (anterior == null)
+                        {
+                            // Es el primero
+                            colaInicial.Desencolar();
+                        }
+                        else
+                        {
+                            anterior.Direccion = actual.Direccion;
+                        }
+                        return;
+                    }
+                    anterior = actual;
+                    actual = actual.Direccion;
+                }
             }
 
-            for (int i = proceso.TCpu; i > 0; i--)
+            private NodoPrioridades BuscarMejorPrioridad()
             {
-                MoverProcesosListos();
+                if (colaListos.ColaVacia()) return null;
+                NodoPrioridades actual = colaListos.DevolverFrente();
+                NodoPrioridades mejor = actual;
 
-                string ejecucion = proceso.Proceso.ToString() + i;
-                string preparados = ObtenerColaPreparados(colaListos, proceso.Proceso);
+                while (actual != null)
+                {
+                    if (actual.Prioridad < mejor.Prioridad)
+                    {
+                        mejor = actual;
+                    }
+                    else if (actual.Prioridad == mejor.Prioridad)
+                    {
+                        // Si las prioridades son iguales, desempate por el que llegó primero (menor TLlegada)
+                        if (actual.TLlegada < mejor.TLlegada)
+                        {
+                            mejor = actual;
+                        }
+                    }
+                    actual = actual.Direccion;
+                }
+
+                return mejor;
+            }
+            // Implementación corregida de EjecutarProceso()
+            private void EjecutarProceso()
+            {
+                string ejecucion = "Ø";
+                string preparados = ObtenerColaPreparados();
+
+                if (procesoEjecutando != null)
+                {
+                    // Ejecutar el proceso actual
+                    // Muestra el nombre del proceso y el T.CPU restante antes de la ejecución
+                    ejecucion = $"{procesoEjecutando.Proceso}{procesoEjecutando.TCpu}";
+                    procesoEjecutando.TCpu--;
+
+                    // Verificar si el proceso terminó
+                    if (procesoEjecutando.TCpu == 0)
+                    {
+                        // 1. Obtener datos originales
+                        // Usar la copia original para T.CPU y T.Llegada
+                        NodoPrioridades original = procesosOriginales.First(p => p.Proceso == procesoEjecutando.Proceso);
+                        int tCpuOriginal = original.TCpu;
+
+                        // 💡 CÁLCULO DE TIEMPOS CORREGIDO (No Apropiativo)
+                        // T. Finalización = El instante de tiempo actual
+                        int tFinalizacion = contadorTiempo;
+
+                    // 3. CÁLCULO FINAL 
+                    
+                        int tiempoRetorno = tFinalizacion - original.TLlegada;
+                        int tiempoEspera = tiempoRetorno - tCpuOriginal;
+                    if (original.TLlegada!=0)
+                    {
+                        if (tiempoEspera != 0)
+                        {
+                            tiempoEspera = tiempoEspera + 1;
+                            tiempoRetorno = tFinalizacion - original.TLlegada + 1;
+                        }
+                    }
+                    
+
+                        // Asegurar que el T. Espera no sea negativo
+                        if (tiempoEspera < 0) tiempoEspera = 0;
+
+                        // Asegurar que el proceso se elimine de colaListos
+                        EliminarProceso(colaListos, procesoEjecutando.Proceso);
+
+                        resultados.Add(new ResultadoProceso
+                        {
+                            Proceso = procesoEjecutando.Proceso,
+                            TiempoEspera = tiempoEspera,
+                            TiempoRetorno = tiempoRetorno
+                        });
+
+                        procesoEjecutando = null; // El proceso ha terminado y liberado la CPU
+                    }
+                }
 
                 Dtg_Resolucion.Rows.Add(contadorTiempo.ToString(), ejecucion, preparados);
-                contadorTiempo++;
-            }
-            //Proceso terminado
-            int fin = contadorTiempo; // 'contadorTiempo' es el tiempo de finalización (el inicio del siguiente ciclo)
-            int tiempoRetorno = fin - proceso.TLlegada;
-            int tiempoEspera = tiempoRetorno - proceso.TCpu;
-
-            resultados.Add(new ResultadoProceso
-            {
-                Proceso = proceso.Proceso,
-                TiempoEspera = tiempoEspera,
-                TiempoRetorno = tiempoRetorno
-            });
-
-            // Eliminar el proceso ejecutado de la cola
-            EliminarProceso(colaListos, proceso.Proceso);
-        }
-        private string ObtenerColaPreparados(ColaPrioridades cola, char procesoActual)
-        {
-            List<string> preparados = new List<string>();
-            NodoPrioridades aux = cola.DevolverFrente();
-
-            while (aux != null)
-            {
-                if (aux.Proceso != procesoActual)
-                    preparados.Add(aux.Proceso.ToString() + aux.TCpu.ToString());
-                aux = aux.Direccion;
             }
 
-            return string.Join(" - ", preparados);
-        }
-
-        private void EliminarProceso(ColaPrioridades cola, char proceso)
-        {
-            NodoPrioridades actual = cola.DevolverFrente();
-            NodoPrioridades anterior = null;
-
-            while (actual != null)
+            // Nota: La función Simular() y DecidirProcesoAEjecutar() deben permanecer iguales.
+            private string ObtenerColaPreparados()
             {
+                List<NodoPrioridades> procesosEnCola = new List<NodoPrioridades>();
+                NodoPrioridades aux = colaListos.DevolverFrente();
+
+                while (aux != null)
+                {
+                    procesosEnCola.Add(aux);
+                    aux = aux.Direccion;
+                }
+                var listaOrdenada = procesosEnCola
+                   .OrderBy(p => p.Prioridad)
+                   .ThenBy(p => p.TLlegada)
+                   .Select(p => $"{p.Proceso}{p.TCpu}");
+
+                // 3. Devolver la cadena en el formato solicitado.
+                return string.Join(" - ", listaOrdenada);
+            }
+
+
+            private void EliminarProceso(ColaPrioridades cola, char proceso)
+            {
+                if (cola.ColaVacia()) return;
+
+                NodoPrioridades actual = cola.DevolverFrente();
+                NodoPrioridades anterior = null;
+
+                // Caso especial: si es el primer elemento
                 if (actual.Proceso == proceso)
                 {
-                    if (anterior == null)
-                        cola.Desencolar();
-                    else
-                        anterior.Direccion = actual.Direccion;
-                    break;
+                    cola.Desencolar();
+                    return;
                 }
+
+                // Buscar en el resto de la cola
                 anterior = actual;
                 actual = actual.Direccion;
-            }
-        }
 
-        private void MostrarResultados()
-        {
-            foreach (var r in resultados)
-            {
-                /*if (r.Proceso == 'A')
+                while (actual != null)
                 {
-                    Dtg_Resultados.Rows.Add(r.Proceso, r.TiempoEspera - 1, r.TiempoRetorno - 1);
+                    if (actual.Proceso == proceso)
+                    {
+                        anterior.Direccion = actual.Direccion;
+
+                        return;
+                    }
+                    anterior = actual;
+                    actual = actual.Direccion;
                 }
-                else
+            }
+
+            private void MostrarResultados()
+            {
+                var resultadosOrdenados = resultados.OrderBy(r =>
+        procesosOriginales.First(p => p.Proceso == r.Proceso).TLlegada);
+
+                foreach (var r in resultadosOrdenados)
                 {
                     Dtg_Resultados.Rows.Add(r.Proceso, r.TiempoEspera, r.TiempoRetorno);
-                }*/
-                Dtg_Resultados.Rows.Add(r.Proceso, r.TiempoEspera, r.TiempoRetorno);
+                }
+
+                // Promedios
+                if (resultados.Count > 0)
+                {
+                    double promEspera = resultados.Average(r => r.TiempoEspera);
+                    double promRetorno = resultados.Average(r => r.TiempoRetorno);
+                    Dtg_Resultados.Rows.Add("Promedio", promEspera.ToString("0.00"), promRetorno.ToString("0.00"));
+                }
             }
 
-            // Promedios
-            double promEspera = resultados.Average(r => r.TiempoEspera);
-            double promRetorno = resultados.Average(r => r.TiempoRetorno);
 
-            Dtg_Resultados.Rows.Add("Promedio", promEspera.ToString("0.00"), promRetorno.ToString("0.00"));
-        }
-
-        private void Btn_Volver_Click(object sender, EventArgs e)
+        private void Btn_Volver_Click_1(object sender, EventArgs e)
         {
-            /*this.Hide();
-            Fmr_Prioridades fmr_Prioridades = new Fmr_Prioridades();
-            fmr_Prioridades.Show();*/
             this.Close();
         }
     }
 
     // Clase auxiliar para guardar resultados
     public class ResultadoProceso
-    {
-        public char Proceso { get; set; }
-        public int TiempoEspera { get; set; }
-        public int TiempoRetorno { get; set; }
+        {
+            public char Proceso { get; set; }
+            public int TiempoEspera { get; set; }
+            public int TiempoRetorno { get; set; }
+        }
     }
-}

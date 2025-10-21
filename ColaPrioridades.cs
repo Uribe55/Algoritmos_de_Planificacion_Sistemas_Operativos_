@@ -43,12 +43,36 @@ namespace Algoritmos_de_Planificacion_
                 final = nuevo;
             }
         }
+        // 🔹 NUEVO MÉTODO: Encola un nodo ya existente (usado para mover procesos a colaListos)
+        public void Encolar(NodoPrioridades nodoExistente)
+        {
+            // NO se llama a CrearNodo, NO se incrementa el contador, 
+            // y se mantiene el Proceso ('A', 'B', etc.) original.
+            nodoExistente.Direccion = null; // Asegurar que no arrastre la referencia de la cola anterior
+
+            if (frente == null)
+            {
+                frente = nodoExistente;
+                final = nodoExistente;
+            }
+            else
+            {
+                final.Direccion = nodoExistente;
+                final = nodoExistente;
+            }
+        }
         public NodoPrioridades Desencolar()
         {
-            NodoPrioridades puntAux = frente;
+            if (frente == null) return null;
+
+            NodoPrioridades nodoDesencolado = frente;
             frente = frente.Direccion;
-            puntAux.Direccion = null;
-            return puntAux;
+
+            if (frente == null)
+                final = null;
+
+            nodoDesencolado.Direccion = null;
+            return nodoDesencolado;
         }
         public NodoPrioridades DevolverFrente()
         {

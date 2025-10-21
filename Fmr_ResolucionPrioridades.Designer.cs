@@ -30,8 +30,8 @@
         {
             this.Dtg_Resolucion = new System.Windows.Forms.DataGridView();
             this.Grp_Resultados = new System.Windows.Forms.GroupBox();
-            this.Btn_Volver = new System.Windows.Forms.Button();
             this.Dtg_Resultados = new System.Windows.Forms.DataGridView();
+            this.Btn_Volver = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.Dtg_Resolucion)).BeginInit();
             this.Grp_Resultados.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Dtg_Resultados)).BeginInit();
@@ -39,6 +39,7 @@
             // 
             // Dtg_Resolucion
             // 
+            this.Dtg_Resolucion.AllowUserToDeleteRows = false;
             this.Dtg_Resolucion.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.AllCells;
             this.Dtg_Resolucion.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
             this.Dtg_Resolucion.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
@@ -46,6 +47,7 @@
             this.Dtg_Resolucion.Location = new System.Drawing.Point(406, 0);
             this.Dtg_Resolucion.Margin = new System.Windows.Forms.Padding(5);
             this.Dtg_Resolucion.Name = "Dtg_Resolucion";
+            this.Dtg_Resolucion.ReadOnly = true;
             this.Dtg_Resolucion.RowHeadersWidth = 51;
             this.Dtg_Resolucion.Size = new System.Drawing.Size(652, 451);
             this.Dtg_Resolucion.TabIndex = 0;
@@ -63,6 +65,17 @@
             this.Grp_Resultados.TabStop = false;
             this.Grp_Resultados.Text = "Resultados";
             // 
+            // Dtg_Resultados
+            // 
+            this.Dtg_Resultados.AllowUserToDeleteRows = false;
+            this.Dtg_Resultados.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.Dtg_Resultados.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.Dtg_Resultados.Location = new System.Drawing.Point(5, 25);
+            this.Dtg_Resultados.Name = "Dtg_Resultados";
+            this.Dtg_Resultados.ReadOnly = true;
+            this.Dtg_Resultados.Size = new System.Drawing.Size(396, 341);
+            this.Dtg_Resultados.TabIndex = 0;
+            // 
             // Btn_Volver
             // 
             this.Btn_Volver.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -72,16 +85,7 @@
             this.Btn_Volver.TabIndex = 2;
             this.Btn_Volver.Text = "Volver";
             this.Btn_Volver.UseVisualStyleBackColor = true;
-            this.Btn_Volver.Click += new System.EventHandler(this.Btn_Volver_Click);
-            // 
-            // Dtg_Resultados
-            // 
-            this.Dtg_Resultados.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.Dtg_Resultados.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.Dtg_Resultados.Location = new System.Drawing.Point(5, 25);
-            this.Dtg_Resultados.Name = "Dtg_Resultados";
-            this.Dtg_Resultados.Size = new System.Drawing.Size(396, 341);
-            this.Dtg_Resultados.TabIndex = 0;
+            this.Btn_Volver.Click += new System.EventHandler(this.Btn_Volver_Click_1);
             // 
             // Fmr_ResolucionPrioridades
             // 
