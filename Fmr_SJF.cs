@@ -20,21 +20,6 @@ namespace Algoritmos_de_Planificacion_
             colaAux = new Cola();
         }
 
-        private void Btn_Anadir_Click(object sender, EventArgs e)
-        {
-            Dtg_Procesos.Rows.Clear();
-
-            if (!Rad_T_Llegada.Checked)
-            {
-                objetoCola.Encolar((int)Nud_T_CPU.Value, 0);
-                MostrarCola(objetoCola);
-            }
-            else
-            {
-                objetoCola.Encolar((int)Nud_T_CPU.Value, (int)Nud_T_Llegada.Value);
-                MostrarCola(objetoCola);
-            }
-        }
         public void MostrarCola(Cola cola)
         {
             Nodo puntAux = cola.DevolverFrente();
@@ -79,19 +64,43 @@ namespace Algoritmos_de_Planificacion_
             }
         }
 
+        private void Btn_Anadir_Click_1(object sender, EventArgs e)
+        {
+            try
+            {
+                Dtg_Procesos.Rows.Clear();
+
+                if (!Rad_T_Llegada.Checked)
+                {
+                    objetoCola.Encolar((int)Nud_T_CPU.Value, 0);
+                    MostrarCola(objetoCola);
+                }
+                else
+                {
+                    objetoCola.Encolar((int)Nud_T_CPU.Value, (int)Nud_T_Llegada.Value);
+                    MostrarCola(objetoCola);
+                }
+                Nud_T_CPU.Value = 1;
+                Nud_T_Llegada.Value = 0;
+            }catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
         private void Rad_T_Llegada_CheckedChanged_1(object sender, EventArgs e)
         {
             if (Rad_T_Llegada.Checked)
             {
                 Lbl_T_Llegada.Visible = true;
                 Nud_T_Llegada.Visible = true;
-                Dtg_Procesos.Columns[3].Visible = true;
+                Dtg_Procesos.Columns[2].Visible = true;
             }
             else
             {
                 Lbl_T_Llegada.Visible = false;
                 Nud_T_Llegada.Visible = false;
-                Dtg_Procesos.Columns[3].Visible = false;
+                Dtg_Procesos.Columns[2].Visible = false;
             }
         }
     }

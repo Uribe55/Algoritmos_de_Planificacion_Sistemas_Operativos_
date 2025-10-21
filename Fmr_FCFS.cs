@@ -22,17 +22,26 @@ namespace Algoritmos_de_Planificacion_
 
         private void Btn_Anadir_Click(object sender, EventArgs e)
         {
-            Dtg_Procesos.Rows.Clear();
+            try
+            {
+                Dtg_Procesos.Rows.Clear();
 
-            if (!Rad_T_Llegada.Checked)
-            {
-                objetoCola.Encolar((int)Nud_T_CPU.Value, 0);
-                MostrarCola(objetoCola);
+                if (!Rad_T_Llegada.Checked)
+                {
+                    objetoCola.Encolar((int)Nud_T_CPU.Value, 0);
+                    MostrarCola(objetoCola);
+                }
+                else
+                {
+                    objetoCola.Encolar((int)Nud_T_CPU.Value, (int)Nud_T_Llegada.Value);
+                    MostrarCola(objetoCola);
+                }
+                Nud_T_CPU.Value = 1;
+                Nud_T_Llegada.Value = 0;
             }
-            else
+            catch (Exception ex)
             {
-                objetoCola.Encolar((int)Nud_T_CPU.Value, (int)Nud_T_Llegada.Value);
-                MostrarCola(objetoCola);
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         public void MostrarCola(Cola cola)
@@ -85,13 +94,13 @@ namespace Algoritmos_de_Planificacion_
             {
                 Lbl_T_Llegada.Visible = true;
                 Nud_T_Llegada.Visible = true;
-                Dtg_Procesos.Columns[3].Visible = true;
+                Dtg_Procesos.Columns[2].Visible = true;
             }
             else
             {
                 Lbl_T_Llegada.Visible = false;
                 Nud_T_Llegada.Visible = false;
-                Dtg_Procesos.Columns[3].Visible = false;
+                Dtg_Procesos.Columns[2].Visible = false;
             }
         }
     }

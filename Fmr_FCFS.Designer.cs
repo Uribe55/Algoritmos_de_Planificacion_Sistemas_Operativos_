@@ -32,6 +32,8 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Fmr_FCFS));
             this.Btn_Resolver = new System.Windows.Forms.Button();
             this.Grp_Procesos = new System.Windows.Forms.GroupBox();
+            this.Btn_Back = new System.Windows.Forms.Button();
+            this.imageList1 = new System.Windows.Forms.ImageList(this.components);
             this.Nud_T_Llegada = new System.Windows.Forms.NumericUpDown();
             this.Lbl_T_Llegada = new System.Windows.Forms.Label();
             this.Nud_T_CPU = new System.Windows.Forms.NumericUpDown();
@@ -41,10 +43,7 @@
             this.Dtg_Procesos = new System.Windows.Forms.DataGridView();
             this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Btn_Back = new System.Windows.Forms.Button();
-            this.imageList1 = new System.Windows.Forms.ImageList(this.components);
             this.Grp_Procesos.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Nud_T_Llegada)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Nud_T_CPU)).BeginInit();
@@ -79,11 +78,30 @@
             this.Grp_Procesos.TabStop = false;
             this.Grp_Procesos.Text = "Procesos";
             // 
+            // Btn_Back
+            // 
+            this.Btn_Back.ImageIndex = 0;
+            this.Btn_Back.ImageList = this.imageList1;
+            this.Btn_Back.Location = new System.Drawing.Point(19, 117);
+            this.Btn_Back.Name = "Btn_Back";
+            this.Btn_Back.Size = new System.Drawing.Size(39, 37);
+            this.Btn_Back.TabIndex = 10;
+            this.Btn_Back.UseVisualStyleBackColor = true;
+            this.Btn_Back.Click += new System.EventHandler(this.Btn_Back_Click);
+            // 
+            // imageList1
+            // 
+            this.imageList1.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imageList1.ImageStream")));
+            this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
+            this.imageList1.Images.SetKeyName(0, "icons8-back-32.png");
+            this.imageList1.Images.SetKeyName(1, "icons8-back-64.png");
+            this.imageList1.Images.SetKeyName(2, "icons8-back-96.png");
+            // 
             // Nud_T_Llegada
             // 
             this.Nud_T_Llegada.Location = new System.Drawing.Point(122, 90);
             this.Nud_T_Llegada.Name = "Nud_T_Llegada";
-            this.Nud_T_Llegada.Size = new System.Drawing.Size(84, 27);
+            this.Nud_T_Llegada.Size = new System.Drawing.Size(84, 32);
             this.Nud_T_Llegada.TabIndex = 8;
             this.Nud_T_Llegada.Visible = false;
             // 
@@ -92,7 +110,7 @@
             this.Lbl_T_Llegada.AutoSize = true;
             this.Lbl_T_Llegada.Location = new System.Drawing.Point(15, 92);
             this.Lbl_T_Llegada.Name = "Lbl_T_Llegada";
-            this.Lbl_T_Llegada.Size = new System.Drawing.Size(101, 22);
+            this.Lbl_T_Llegada.Size = new System.Drawing.Size(119, 26);
             this.Lbl_T_Llegada.TabIndex = 7;
             this.Lbl_T_Llegada.Text = "T. Llegada:";
             this.Lbl_T_Llegada.Visible = false;
@@ -106,7 +124,7 @@
             0,
             0});
             this.Nud_T_CPU.Name = "Nud_T_CPU";
-            this.Nud_T_CPU.Size = new System.Drawing.Size(84, 27);
+            this.Nud_T_CPU.Size = new System.Drawing.Size(84, 32);
             this.Nud_T_CPU.TabIndex = 4;
             this.Nud_T_CPU.Value = new decimal(new int[] {
             1,
@@ -119,7 +137,7 @@
             this.Rad_T_Llegada.AutoSize = true;
             this.Rad_T_Llegada.Location = new System.Drawing.Point(66, 58);
             this.Rad_T_Llegada.Name = "Rad_T_Llegada";
-            this.Rad_T_Llegada.Size = new System.Drawing.Size(114, 26);
+            this.Rad_T_Llegada.Size = new System.Drawing.Size(134, 30);
             this.Rad_T_Llegada.TabIndex = 3;
             this.Rad_T_Llegada.TabStop = true;
             this.Rad_T_Llegada.Text = "T. Llegada";
@@ -141,7 +159,7 @@
             this.Lbl_T_CPU.AutoSize = true;
             this.Lbl_T_CPU.Location = new System.Drawing.Point(41, 27);
             this.Lbl_T_CPU.Name = "Lbl_T_CPU";
-            this.Lbl_T_CPU.Size = new System.Drawing.Size(75, 22);
+            this.Lbl_T_CPU.Size = new System.Drawing.Size(89, 26);
             this.Lbl_T_CPU.TabIndex = 0;
             this.Lbl_T_CPU.Text = "T. CPU:";
             // 
@@ -153,62 +171,40 @@
             this.Dtg_Procesos.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Column1,
             this.Column2,
-            this.Column3,
             this.Column4});
             this.Dtg_Procesos.Dock = System.Windows.Forms.DockStyle.Right;
             this.Dtg_Procesos.Location = new System.Drawing.Point(243, 0);
             this.Dtg_Procesos.Name = "Dtg_Procesos";
             this.Dtg_Procesos.RowHeadersVisible = false;
+            this.Dtg_Procesos.RowHeadersWidth = 51;
             this.Dtg_Procesos.Size = new System.Drawing.Size(434, 303);
             this.Dtg_Procesos.TabIndex = 12;
             // 
             // Column1
             // 
             this.Column1.HeaderText = "Proceso";
+            this.Column1.MinimumWidth = 6;
             this.Column1.Name = "Column1";
-            this.Column1.Width = 101;
+            this.Column1.Width = 121;
             // 
             // Column2
             // 
             this.Column2.HeaderText = "T. CPU";
+            this.Column2.MinimumWidth = 6;
             this.Column2.Name = "Column2";
-            this.Column2.Width = 95;
-            // 
-            // Column3
-            // 
-            this.Column3.HeaderText = "Prioridad";
-            this.Column3.Name = "Column3";
-            this.Column3.Width = 107;
+            this.Column2.Width = 112;
             // 
             // Column4
             // 
             this.Column4.HeaderText = "T. LLegada";
+            this.Column4.MinimumWidth = 6;
             this.Column4.Name = "Column4";
             this.Column4.Visible = false;
-            this.Column4.Width = 127;
-            // 
-            // Btn_Back
-            // 
-            this.Btn_Back.ImageIndex = 0;
-            this.Btn_Back.ImageList = this.imageList1;
-            this.Btn_Back.Location = new System.Drawing.Point(19, 117);
-            this.Btn_Back.Name = "Btn_Back";
-            this.Btn_Back.Size = new System.Drawing.Size(39, 37);
-            this.Btn_Back.TabIndex = 10;
-            this.Btn_Back.UseVisualStyleBackColor = true;
-            this.Btn_Back.Click += new System.EventHandler(this.Btn_Back_Click);
-            // 
-            // imageList1
-            // 
-            this.imageList1.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imageList1.ImageStream")));
-            this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
-            this.imageList1.Images.SetKeyName(0, "icons8-back-32.png");
-            this.imageList1.Images.SetKeyName(1, "icons8-back-64.png");
-            this.imageList1.Images.SetKeyName(2, "icons8-back-96.png");
+            this.Column4.Width = 149;
             // 
             // Fmr_FCFS
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(13F, 26F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(677, 303);
             this.Controls.Add(this.Btn_Resolver);
@@ -239,11 +235,10 @@
         private System.Windows.Forms.Button Btn_Anadir;
         private System.Windows.Forms.Label Lbl_T_CPU;
         private System.Windows.Forms.DataGridView Dtg_Procesos;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
         private System.Windows.Forms.Button Btn_Back;
         private System.Windows.Forms.ImageList imageList1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
     }
 }
