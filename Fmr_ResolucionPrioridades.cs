@@ -232,7 +232,7 @@
                     // 3. CÁLCULO FINAL 
                     
                         int tiempoRetorno = tFinalizacion - original.TLlegada;
-                        int tiempoEspera = tiempoRetorno - tCpuOriginal;
+                    int tiempoEspera = tiempoRetorno - tCpuOriginal;
                     if (original.TLlegada!=0)
                     {
                         if (tiempoEspera != 0)
