@@ -75,14 +75,11 @@ namespace Algoritmos_de_Planificacion_
                     throw new Exception("La cola esta vacia...");
                 }
 
-                // Clonar la cola para no modificar la original
                 Cola colaParaSimular = objetoCola.ClonarCola();
 
-                // Leer Quantum y Cambio de Contexto del formulario
                 int quantum = (int)Nud_Quantum.Value;
                 int ctx = Chk_Ctx.Checked ? (int)Nud_Ctx.Value : 0;
 
-                // Abrir formulario de resolución pasando cola, quantum y ctx
                 Fmr_Resolucion_Round_Robin fmr = new Fmr_Resolucion_Round_Robin(colaParaSimular, quantum, ctx);
                 fmr.Show();
             }

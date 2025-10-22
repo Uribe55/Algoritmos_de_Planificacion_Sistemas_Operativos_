@@ -16,8 +16,7 @@ namespace Algoritmos_de_Planificacion_
         List<Nodo> colaListos;
         int contadorTiempo;
         List<ResultadoProceso> resultados;
-        // Se usa Nodo en lugar de NodoPrioridades
-        List<Nodo> procesosOriginales; // Guarda los procesos originales para consulta
+        List<Nodo> procesosOriginales; 
         Nodo procesoEjecutando;
         public Fmr_ResolucionSJF(Cola objeto)
         {
@@ -25,19 +24,15 @@ namespace Algoritmos_de_Planificacion_
             colaInicial = objeto;
             colaListos = new List<Nodo>();
             resultados = new List<ResultadoProceso>();
-            procesosOriginales = new List<Nodo>(); // Inicializar como lista de Nodo
+            procesosOriginales = new List<Nodo>(); 
             procesoEjecutando = null;
 
-            // Guardar copia de los procesos originales
             Nodo actual = colaInicial.DevolverFrente();
             while (actual != null)
             {
-                // Clonamos la información usando la clase Nodo
                 procesosOriginales.Add(new Nodo
                 {
                     Proceso = actual.Proceso,
-                    // Nota: Se elimina la referencia a 'Prioridad' si la clase Nodo no la tiene.
-                    // Si Nodo tuviera 'Prioridad', la ignoraríamos para SJF.
                     TCpu = actual.TCpu,
                     TLlegada = actual.TLlegada
                 });
@@ -52,7 +47,6 @@ namespace Algoritmos_de_Planificacion_
 
         private void Fmr_ResolucionSJF_Load(object sender, EventArgs e)
         {
-            // DataGrid de simulación paso a paso
             Dtg_Resolucion.Rows.Clear();
             Dtg_Resolucion.Columns.Clear();
             Dtg_Resolucion.Columns.Add("Tiempo", "Tiempo");
@@ -72,7 +66,6 @@ namespace Algoritmos_de_Planificacion_
         }
         private void Simular()
         {
-            // Mover procesos que llegan en t=0
             MoverProcesosListos();
             if (procesoEjecutando == null && colaListos.Count > 0)
             {
@@ -82,20 +75,16 @@ namespace Algoritmos_de_Planificacion_
             Dtg_Resolucion.Rows.Add("0", "⌀", preparadosInicial);
             contadorTiempo = 1;
 
-            // Mientras haya procesos por llegar, listos o en ejecución
             while (!colaInicial.ColaVacia() || colaListos.Count > 0 || procesoEjecutando != null)
             {
-                // Mover procesos que ya llegaron
                 MoverProcesosListos();
 
-                // Si la CPU está libre, elegir el proceso con el menor T.CPU
                 if (procesoEjecutando == null && colaListos.Count>0)
                 {
                     DecidirProcesoAEjecutar();
                 }
 
-                EjecutarProceso(); // Ejecuta 1 unidad de tiempo
-
+                EjecutarProceso(); 
                 contadorTiempo++;
             }
         }
@@ -104,7 +93,6 @@ namespace Algoritmos_de_Planificacion_
             if (colaListos.Any())
             {
                     colaListos = colaListos.OrderBy(p => p.TCpu).ThenBy(p => p.TLlegada).ToList();
-                // Clonar el proceso seleccionado para ponerlo en ejecución
                 Nodo mejorProceso = colaListos[0];
                 procesoEjecutando = new Nodo()
                     {
@@ -154,7 +142,6 @@ namespace Algoritmos_de_Planificacion_
                 {
                     if (actual.TLlegada <= contadorTiempo)
                     {
-                        // 1. Clonar y añadir a la cola de listos
                         colaListos.Add(new Nodo
                         {
                             Proceso = actual.Proceso,
@@ -171,10 +158,8 @@ namespace Algoritmos_de_Planificacion_
 
                 if (seMovioAlguno)
                 {
-                    // 2. Eliminar el proceso que acabamos de mover de la cola inicial.
                     EliminarProceso(colaInicial, procesoAmover);
                 }
-                // Repetir el proceso hasta que ningún nodo más cumpla la condición.
             } while (seMovioAlguno);
         }
 
@@ -185,22 +170,17 @@ namespace Algoritmos_de_Planificacion_
 
             if (procesoEjecutando != null)
             {
-                // Muestra el nombre del proceso y el T.CPU restante (antes de decrementar)
                 ejecucion = $"{procesoEjecutando.Proceso}{procesoEjecutando.TCpu}";
                 procesoEjecutando.TCpu--;
 
-                // Verificar si el proceso terminó
                 if (procesoEjecutando.TCpu == 0)
                 {
-                    // Obtener datos originales (T.CPU y T.Llegada)
                     Nodo original = procesosOriginales.First(p => p.Proceso == procesoEjecutando.Proceso);
                     int tCpuOriginal = original.TCpu;
                     int tLlegadaOriginal = original.TLlegada;
 
-                    // T. Finalización = El instante de tiempo actual
                     int tFinalizacion = contadorTiempo;
 
-                    // CÁLCULO ESTÁNDAR Y CORREGIDO para SJF No Apropiativo
                     int tiempoRetorno = tFinalizacion - tLlegadaOriginal;
                     int tiempoEspera = tiempoRetorno - tCpuOriginal;
                     if (original.TLlegada != 0)
@@ -226,7 +206,6 @@ namespace Algoritmos_de_Planificacion_
             Dtg_Resolucion.Rows.Add(contadorTiempo.ToString(), ejecucion, preparados);
         }
 
-        // 🎯 ObtenerColaPreparados: Ordena por TCpu (SJF) y luego por TLlegada (FCFS tie-breaker).
         private string ObtenerColaPreparados()
         {
            if (!colaListos.Any()) return "⌀";
@@ -239,7 +218,6 @@ namespace Algoritmos_de_Planificacion_
             return string.Join(" - ", listaOrdenada);
         }
 
-        // Se cambia el tipo de la cola a Cola
         private void EliminarProceso(Cola cola, char proceso)
         {
             if (cola.ColaVacia()) return;
@@ -247,14 +225,12 @@ namespace Algoritmos_de_Planificacion_
             Nodo actual = cola.DevolverFrente();
             Nodo anterior = null;
 
-            // Caso especial: si es el primer elemento
             if (actual.Proceso == proceso)
             {
                 cola.Desencolar();
                 return;
             }
 
-            // Buscar en el resto de la cola
             anterior = actual;
             actual = actual.Direccion;
 
@@ -280,7 +256,6 @@ namespace Algoritmos_de_Planificacion_
                 Dtg_Resultados.Rows.Add(r.Proceso, r.TiempoEspera, r.TiempoRetorno);
             }
 
-            // Promedios
             if (resultados.Count > 0)
             {
                 double promEspera = resultados.Average(r => r.TiempoEspera);

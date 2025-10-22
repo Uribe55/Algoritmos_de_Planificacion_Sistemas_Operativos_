@@ -89,12 +89,11 @@ namespace Algoritmos_de_Planificacion_
             while (actual != null)
             {
                 Nodo nodoClon = new Nodo();
-                nodoClon.Proceso = actual.Proceso; // Clonar la letra del proceso
+                nodoClon.Proceso = actual.Proceso;
                 nodoClon.TCpu = actual.TCpu;
                 nodoClon.TLlegada = actual.TLlegada;
                 nodoClon.Direccion = null;
 
-                // Añadir el nodo clonado al final de la nueva cola
                 if (nuevaCola.frente == null)
                 {
                     nuevaCola.frente = nodoClon;

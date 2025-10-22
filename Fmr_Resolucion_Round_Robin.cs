@@ -15,8 +15,6 @@ namespace Algoritmos_de_Planificacion_
         Nodo procesoEjecutando;
         int quantum;
         int cambioContexto;
-
-        // NUEVO: Diccionarios para registrar tiempos de inicio y finalización
         Dictionary<char, int> tiemposInicioEjecucion;
         Dictionary<char, int> tiemposFinalizacion;
 
@@ -32,11 +30,9 @@ namespace Algoritmos_de_Planificacion_
             procesosOriginales = new List<Nodo>();
             procesoEjecutando = null;
 
-            // INICIALIZAR los diccionarios
             tiemposInicioEjecucion = new Dictionary<char, int>();
             tiemposFinalizacion = new Dictionary<char, int>();
 
-            // Guardar copia de los procesos originales
             Nodo actual = colaInicial.DevolverFrente();
             while (actual != null)
             {
@@ -52,7 +48,6 @@ namespace Algoritmos_de_Planificacion_
 
         private void Fmr_Resolucion_Round_Robin_Load(object sender, EventArgs e)
         {
-            // Preparar DataGrids
             Dtg_Resolucion.Rows.Clear();
             Dtg_Resolucion.Columns.Clear();
             Dtg_Resolucion.Columns.Add("Tiempo", "Tiempo");
@@ -72,7 +67,6 @@ namespace Algoritmos_de_Planificacion_
 
         private void Simular()
         {
-            // t = 0: mover llegadas con TLlegada <= 0
             MoverProcesosListos();
             string preparadosInicial = ObtenerColaPreparados();
             Dtg_Resolucion.Rows.Add("0", "Ø", preparadosInicial);
@@ -87,7 +81,6 @@ namespace Algoritmos_de_Planificacion_
                 {
                     procesoEjecutando = colaListos.Desencolar();
 
-                    // REGISTRAR CUÁNDO COMIENZA A EJECUTARSE POR PRIMERA VEZ
                     if (!tiemposInicioEjecucion.ContainsKey(procesoEjecutando.Proceso))
                     {
                         tiemposInicioEjecucion[procesoEjecutando.Proceso] = contadorTiempo;
@@ -111,12 +104,10 @@ namespace Algoritmos_de_Planificacion_
 
                         if (procesoEjecutando.TCpu == 0)
                         {
-                            // CORRECCIÓN: Registrar tiempo de finalización CORRECTO
                             tiemposFinalizacion[procesoEjecutando.Proceso] = contadorTiempo - 1;
 
                             procesoEjecutando = null;
 
-                            // Cambio de contexto tras finalización
                             if (cambioContexto > 0)
                             {
                                 for (int ctxMs = 0; ctxMs < cambioContexto; ctxMs++)
@@ -157,11 +148,9 @@ namespace Algoritmos_de_Planificacion_
                 }
             }
 
-            // CALCULAR RESULTADOS DESPUÉS DE TERMINAR LA SIMULACIÓN
             CalcularResultadosFinales();
         }
 
-        // NUEVO MÉTODO: Calcular resultados correctamente
         private void CalcularResultadosFinales()
         {
             resultados.Clear();
@@ -171,11 +160,8 @@ namespace Algoritmos_de_Planificacion_
                 if (tiemposInicioEjecucion.ContainsKey(proceso.Proceso) &&
                     tiemposFinalizacion.ContainsKey(proceso.Proceso))
                 {
-                    // FÓRMULAS CORRECTAS:
-                    // Tiempo de Retorno = Tiempo Finalización - Tiempo Llegada
                     int tiempoRetorno = tiemposFinalizacion[proceso.Proceso] - proceso.TLlegada;
 
-                    // Tiempo de Espera = Tiempo de Retorno - Tiempo de CPU Original
                     int tiempoEspera = tiempoRetorno - proceso.TCpu;
                     Nodo original = procesosOriginales.First(p => p.Proceso == proceso.Proceso);
                     if (original.TLlegada!=0)
@@ -248,7 +234,6 @@ namespace Algoritmos_de_Planificacion_
 
         private void MostrarResultados()
         {
-            // Mostrar en orden original de llegada
             var orden = procesosOriginales.OrderBy(p => p.TLlegada).ToList();
 
             foreach (var p in orden)

@@ -43,12 +43,9 @@ namespace Algoritmos_de_Planificacion_
                 final = nuevo;
             }
         }
-        // 🔹 NUEVO MÉTODO: Encola un nodo ya existente (usado para mover procesos a colaListos)
         public void Encolar(NodoPrioridades nodoExistente)
         {
-            // NO se llama a CrearNodo, NO se incrementa el contador, 
-            // y se mantiene el Proceso ('A', 'B', etc.) original.
-            nodoExistente.Direccion = null; // Asegurar que no arrastre la referencia de la cola anterior
+            nodoExistente.Direccion = null; 
 
             if (frente == null)
             {
@@ -96,19 +93,17 @@ namespace Algoritmos_de_Planificacion_
         public ColaPrioridades ClonarCola()
         {
             ColaPrioridades nuevaCola = new ColaPrioridades();
-            // Clonamos el contador para mantener el índice de la letra del proceso correcto.
             nuevaCola.contador = this.contador;
             NodoPrioridades actual = this.frente;
             while (actual != null)
             {
                 NodoPrioridades nodoClon = new NodoPrioridades();
-                nodoClon.Proceso = actual.Proceso; // Clonar la letra del proceso
+                nodoClon.Proceso = actual.Proceso; 
                 nodoClon.Prioridad = actual.Prioridad;
                 nodoClon.TCpu = actual.TCpu;
                 nodoClon.TLlegada = actual.TLlegada;
                 nodoClon.Direccion = null;
 
-                // Añadir el nodo clonado al final de la nueva cola
                 if (nuevaCola.frente == null)
                 {
                     nuevaCola.frente = nodoClon;

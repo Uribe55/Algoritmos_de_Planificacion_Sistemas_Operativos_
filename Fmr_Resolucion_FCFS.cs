@@ -32,7 +32,6 @@ namespace Algoritmos_de_Planificacion_
             tiemposInicioEjecucion = new Dictionary<char, int>();
             tiemposFinalizacion = new Dictionary<char, int>();
 
-            // Guardar copia de los procesos originales
             Nodo actual = colaInicial.DevolverFrente();
             while (actual != null)
             {
@@ -48,7 +47,6 @@ namespace Algoritmos_de_Planificacion_
 
         private void Simular()
         {
-            // Tiempo 0 inicial
             MoverProcesosListos();
             string preparadosInicial = ObtenerColaPreparados();
             Dtg_Resolucion.Rows.Add("0", "Ø", preparadosInicial);
@@ -61,15 +59,12 @@ namespace Algoritmos_de_Planificacion_
 
                 MoverProcesosListos();
 
-                // Si no hay proceso ejecutándose, tomar el primero de la cola (ordenado por llegada)
                 if (procesoEjecutando == null && colaListos.Count > 0)
                 {
-                    // ORDENAR por tiempo de llegada para respetar FCFS
                     colaListos = colaListos.OrderBy(p => p.TLlegada).ToList();
                     procesoEjecutando = colaListos[0];
                     colaListos.RemoveAt(0);
 
-                    // Registrar el tiempo en que comenzó a ejecutarse
                     if (!tiemposInicioEjecucion.ContainsKey(procesoEjecutando.Proceso))
                     {
                         tiemposInicioEjecucion[procesoEjecutando.Proceso] = contadorTiempo;
@@ -94,7 +89,6 @@ namespace Algoritmos_de_Planificacion_
 
             foreach (var nodo in porMover)
             {
-                // Agregar a la lista manteniendo el orden original
                 colaListos.Add(new Nodo
                 {
                     Proceso = nodo.Proceso,
@@ -115,7 +109,6 @@ namespace Algoritmos_de_Planificacion_
                 ejecucion = $"{procesoEjecutando.Proceso}{procesoEjecutando.TCpu}";
                 procesoEjecutando.TCpu--;
 
-                // Si terminó
                 if (procesoEjecutando.TCpu == 0)
                 {
                     tiemposFinalizacion[procesoEjecutando.Proceso] = contadorTiempo;
@@ -126,7 +119,6 @@ namespace Algoritmos_de_Planificacion_
             Dtg_Resolucion.Rows.Add(contadorTiempo.ToString(), ejecucion, preparados);
         }
 
-        // MÉTODO 1: Calcular tiempo de retorno
         private int CalcularTiempoRetorno(char proceso, int tiempoLlegada)
         {
             if (tiemposFinalizacion.ContainsKey(proceso))
@@ -136,12 +128,10 @@ namespace Algoritmos_de_Planificacion_
             return 0;
         }
 
-        // MÉTODO 2: Calcular tiempo de espera
         private int CalcularTiempoEspera(char proceso, int tiempoLlegada, int tiempoCPU)
         {
             if (tiemposInicioEjecucion.ContainsKey(proceso) && tiemposFinalizacion.ContainsKey(proceso))
             {
-                // Tiempo de espera = Tiempo de retorno - Tiempo de CPU
                 int tiempoRetorno = CalcularTiempoRetorno(proceso, tiempoLlegada);
                 int tiempoEspera = tiempoRetorno - tiempoCPU;
                 return tiempoEspera;
@@ -192,7 +182,6 @@ namespace Algoritmos_de_Planificacion_
         {
             List<string> preparados = new List<string>();
 
-            // Ordenar por tiempo de llegada para mostrar correctamente la cola de listos
             var colaOrdenada = colaListos.OrderBy(p => p.TLlegada).ToList();
 
             foreach (var nodo in colaOrdenada)
@@ -227,10 +216,8 @@ namespace Algoritmos_de_Planificacion_
         {
             Dtg_Resultados.Rows.Clear();
 
-            // Calcular resultados después de completar la simulación
             CalcularTodosLosResultados();
 
-            // MOSTRAR EN ORDEN ORIGINAL (sin ordenar alfabéticamente)
             foreach (var r in resultados)
             {
                 Dtg_Resultados.Rows.Add(r.Proceso.ToString(), r.TiempoEspera, r.TiempoRetorno);
@@ -246,7 +233,6 @@ namespace Algoritmos_de_Planificacion_
 
         private void Fmr_Resolucion_FCFS_Load_1(object sender, EventArgs e)
         {
-            // Configurar DataGrids
             Dtg_Resolucion.Rows.Clear();
             Dtg_Resolucion.Columns.Clear();
             Dtg_Resolucion.Columns.Add("Tiempo", "Tiempo");
