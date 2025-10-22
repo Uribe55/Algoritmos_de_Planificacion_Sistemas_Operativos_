@@ -278,5 +278,10 @@ namespace Algoritmos_de_Planificacion_
         {
 
         }
+
+        private void Grp_Resultados_Enter(object sender, EventArgs e)
+        {
+
+        }
     }
 }

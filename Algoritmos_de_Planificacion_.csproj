@@ -12,6 +12,21 @@
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -72,6 +87,18 @@
     <Compile Include="Fmr_Resolucion_FCFS.Designer.cs">
       <DependentUpon>Fmr_Resolucion_FCFS.cs</DependentUpon>
     </Compile>
+    <Compile Include="Fmr_Resolucion_Round_Robin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Fmr_Resolucion_Round_Robin.Designer.cs">
+      <DependentUpon>Fmr_Resolucion_Round_Robin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Fmr_Round_Robin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Fmr_Round_Robin.Designer.cs">
+      <DependentUpon>Fmr_Round_Robin.cs</DependentUpon>
+    </Compile>
     <Compile Include="Fmr_Seleccion.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -112,6 +139,12 @@
     <EmbeddedResource Include="Fmr_Resolucion_FCFS.resx">
       <DependentUpon>Fmr_Resolucion_FCFS.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Fmr_Resolucion_Round_Robin.resx">
+      <DependentUpon>Fmr_Resolucion_Round_Robin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Fmr_Round_Robin.resx">
+      <DependentUpon>Fmr_Round_Robin.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Fmr_Seleccion.resx">
       <DependentUpon>Fmr_Seleccion.cs</DependentUpon>
     </EmbeddedResource>
@@ -149,6 +182,18 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\icons8-back-32.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.7.2 %28x86 y x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

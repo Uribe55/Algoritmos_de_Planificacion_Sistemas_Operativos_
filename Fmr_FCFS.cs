@@ -12,12 +12,11 @@ namespace Algoritmos_de_Planificacion_
 {
     public partial class Fmr_FCFS : Form
     {
-        Cola objetoCola, colaAux;
+        Cola objetoCola;
         public Fmr_FCFS()
         {
             InitializeComponent();
             objetoCola = new Cola();
-            colaAux = new Cola();
         }
 
         private void Btn_Anadir_Click(object sender, EventArgs e)
@@ -92,7 +91,7 @@ namespace Algoritmos_de_Planificacion_
             objetoCola = new Cola();
             Dtg_Procesos.Rows.Clear();
             Nud_T_CPU.Value = 1;
-            Nud_T_Llegada.Value = 1;
+            Nud_T_Llegada.Value = 0;
         }
 
         private void Rad_T_Llegada_CheckedChanged_1(object sender, EventArgs e)

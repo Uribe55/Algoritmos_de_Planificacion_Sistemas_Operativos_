@@ -41,9 +41,10 @@
             "Prioridades",
             "FCFS",
             "SJF",
-            "SRT"});
-            this.Cbo_Seleccion.Location = new System.Drawing.Point(157, 111);
-            this.Cbo_Seleccion.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            "SRT",
+            "Round Robin"});
+            this.Cbo_Seleccion.Location = new System.Drawing.Point(159, 111);
+            this.Cbo_Seleccion.Margin = new System.Windows.Forms.Padding(0);
             this.Cbo_Seleccion.Name = "Cbo_Seleccion";
             this.Cbo_Seleccion.Size = new System.Drawing.Size(204, 28);
             this.Cbo_Seleccion.TabIndex = 0;
@@ -52,8 +53,8 @@
             // Lbl_Mensaje
             // 
             this.Lbl_Mensaje.AutoSize = true;
-            this.Lbl_Mensaje.Location = new System.Drawing.Point(129, 76);
-            this.Lbl_Mensaje.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.Lbl_Mensaje.Location = new System.Drawing.Point(131, 76);
+            this.Lbl_Mensaje.Margin = new System.Windows.Forms.Padding(0);
             this.Lbl_Mensaje.Name = "Lbl_Mensaje";
             this.Lbl_Mensaje.Size = new System.Drawing.Size(271, 22);
             this.Lbl_Mensaje.TabIndex = 1;
@@ -61,7 +62,7 @@
             // 
             // Btn_Salir
             // 
-            this.Btn_Salir.Location = new System.Drawing.Point(452, 193);
+            this.Btn_Salir.Location = new System.Drawing.Point(452, 217);
             this.Btn_Salir.Name = "Btn_Salir";
             this.Btn_Salir.Size = new System.Drawing.Size(75, 31);
             this.Btn_Salir.TabIndex = 2;
@@ -73,12 +74,12 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(539, 236);
+            this.ClientSize = new System.Drawing.Size(539, 260);
             this.Controls.Add(this.Btn_Salir);
             this.Controls.Add(this.Lbl_Mensaje);
             this.Controls.Add(this.Cbo_Seleccion);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Margin = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.Margin = new System.Windows.Forms.Padding(0);
             this.Name = "Fmr_Seleccion";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Seleccion";

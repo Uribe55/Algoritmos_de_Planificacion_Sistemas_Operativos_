@@ -43,6 +43,12 @@ namespace Algoritmos_de_Planificacion_
                 Fmr_SRT fmr_SRT = new Fmr_SRT();
                 fmr_SRT.Show();
             }
+            else if (Cbo_Seleccion.SelectedIndex == 4)
+            {
+                this.Hide();
+                Fmr_Round_Robin fmr_Round_Robin = new Fmr_Round_Robin();
+                fmr_Round_Robin.Show();
+            }
         }
 
         private void Btn_Salir_Click(object sender, EventArgs e)

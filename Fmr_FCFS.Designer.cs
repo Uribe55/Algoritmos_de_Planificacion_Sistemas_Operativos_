@@ -32,8 +32,8 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Fmr_FCFS));
             this.Btn_Resolver = new System.Windows.Forms.Button();
             this.Grp_Procesos = new System.Windows.Forms.GroupBox();
+            this.btnLimpiar = new System.Windows.Forms.Button();
             this.Btn_Back = new System.Windows.Forms.Button();
-            this.imageList1 = new System.Windows.Forms.ImageList(this.components);
             this.Nud_T_Llegada = new System.Windows.Forms.NumericUpDown();
             this.Lbl_T_Llegada = new System.Windows.Forms.Label();
             this.Nud_T_CPU = new System.Windows.Forms.NumericUpDown();
@@ -44,7 +44,7 @@
             this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.btnLimpiar = new System.Windows.Forms.Button();
+            this.imageList1 = new System.Windows.Forms.ImageList(this.components);
             this.Grp_Procesos.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Nud_T_Llegada)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Nud_T_CPU)).BeginInit();
@@ -80,6 +80,16 @@
             this.Grp_Procesos.TabStop = false;
             this.Grp_Procesos.Text = "Procesos";
             // 
+            // btnLimpiar
+            // 
+            this.btnLimpiar.Location = new System.Drawing.Point(2, 171);
+            this.btnLimpiar.Name = "btnLimpiar";
+            this.btnLimpiar.Size = new System.Drawing.Size(114, 53);
+            this.btnLimpiar.TabIndex = 11;
+            this.btnLimpiar.Text = "Limpiar";
+            this.btnLimpiar.UseVisualStyleBackColor = true;
+            this.btnLimpiar.Click += new System.EventHandler(this.btnLimpiar_Click);
+            // 
             // Btn_Back
             // 
             this.Btn_Back.ImageIndex = 0;
@@ -90,14 +100,6 @@
             this.Btn_Back.TabIndex = 10;
             this.Btn_Back.UseVisualStyleBackColor = true;
             this.Btn_Back.Click += new System.EventHandler(this.Btn_Back_Click);
-            // 
-            // imageList1
-            // 
-            this.imageList1.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imageList1.ImageStream")));
-            this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
-            this.imageList1.Images.SetKeyName(0, "icons8-back-32.png");
-            this.imageList1.Images.SetKeyName(1, "icons8-back-64.png");
-            this.imageList1.Images.SetKeyName(2, "icons8-back-96.png");
             // 
             // Nud_T_Llegada
             // 
@@ -204,15 +206,13 @@
             this.Column4.Visible = false;
             this.Column4.Width = 149;
             // 
-            // btnLimpiar
+            // imageList1
             // 
-            this.btnLimpiar.Location = new System.Drawing.Point(2, 171);
-            this.btnLimpiar.Name = "btnLimpiar";
-            this.btnLimpiar.Size = new System.Drawing.Size(114, 53);
-            this.btnLimpiar.TabIndex = 11;
-            this.btnLimpiar.Text = "Limpiar";
-            this.btnLimpiar.UseVisualStyleBackColor = true;
-            this.btnLimpiar.Click += new System.EventHandler(this.btnLimpiar_Click);
+            this.imageList1.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imageList1.ImageStream")));
+            this.imageList1.TransparentColor = System.Drawing.Color.Transparent;
+            this.imageList1.Images.SetKeyName(0, "icons8-back-32.png");
+            this.imageList1.Images.SetKeyName(1, "icons8-back-64.png");
+            this.imageList1.Images.SetKeyName(2, "icons8-back-96.png");
             // 
             // Fmr_FCFS
             // 
@@ -248,10 +248,10 @@
         private System.Windows.Forms.Label Lbl_T_CPU;
         private System.Windows.Forms.DataGridView Dtg_Procesos;
         private System.Windows.Forms.Button Btn_Back;
-        private System.Windows.Forms.ImageList imageList1;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
         private System.Windows.Forms.Button btnLimpiar;
+        private System.Windows.Forms.ImageList imageList1;
     }
 }
