@@ -147,6 +147,7 @@ namespace Algoritmos_de_Planificacion_
         private void CalcularTodosLosResultados()
         {
             resultados.Clear();
+            bool flag = true;
 
             foreach (var proceso in procesosOriginales)
             {
@@ -156,7 +157,7 @@ namespace Algoritmos_de_Planificacion_
 
                     int tiempoRetorno = CalcularTiempoRetorno(proceso.Proceso, proceso.TLlegada) + 1;
                     int tiempoEspera = CalcularTiempoEspera(proceso.Proceso, proceso.TLlegada, proceso.TCpu) + 1;
-                    if (proceso.TLlegada < 0 || proceso.TLlegada == 0) { tiempoEspera = 0; }
+                    if ((proceso.TLlegada < 0 || proceso.TLlegada == 0) && flag == true) { tiempoEspera = 0; flag = false; }
                     if (proceso.TLlegada < 0 || proceso.TLlegada == 0) { tiempoRetorno = tiempoRetorno - 1; }
 
                     resultados.Add(new ResultadoProceso
