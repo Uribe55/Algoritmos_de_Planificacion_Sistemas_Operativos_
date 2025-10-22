@@ -13,26 +13,24 @@ namespace Algoritmos_de_Planificacion_
     public partial class Fmr_Resolucion_FCFS : Form
     {
         Cola colaInicial;
-        Cola colaListos;
+        List<Nodo> colaListos;
         int contadorTiempo;
         List<ResultadoProceso> resultados;
         List<Nodo> procesosOriginales;
         Nodo procesoEjecutando;
         Dictionary<char, int> tiemposInicioEjecucion;
         Dictionary<char, int> tiemposFinalizacion;
-        Dictionary<char, int> tiemposEsperaCalculados;
 
         public Fmr_Resolucion_FCFS(Cola objeto)
         {
             InitializeComponent();
             colaInicial = objeto;
-            colaListos = new Cola();
+            colaListos = new List<Nodo>();
             resultados = new List<ResultadoProceso>();
             procesosOriginales = new List<Nodo>();
             procesoEjecutando = null;
             tiemposInicioEjecucion = new Dictionary<char, int>();
             tiemposFinalizacion = new Dictionary<char, int>();
-            tiemposEsperaCalculados = new Dictionary<char, int>();
 
             // Guardar copia de los procesos originales
             Nodo actual = colaInicial.DevolverFrente();
@@ -57,16 +55,20 @@ namespace Algoritmos_de_Planificacion_
 
             contadorTiempo = 0;
 
-            while (!colaInicial.ColaVacia() || !colaListos.ColaVacia() || procesoEjecutando != null)
+            while (!colaInicial.ColaVacia() || colaListos.Count > 0 || procesoEjecutando != null)
             {
                 contadorTiempo++;
 
                 MoverProcesosListos();
 
-                // Si no hay proceso ejecutándose, tomar el primero de la cola
-                if (procesoEjecutando == null && !colaListos.ColaVacia())
+                // Si no hay proceso ejecutándose, tomar el primero de la cola (ordenado por llegada)
+                if (procesoEjecutando == null && colaListos.Count > 0)
                 {
-                    procesoEjecutando = colaListos.Desencolar();
+                    // ORDENAR por tiempo de llegada para respetar FCFS
+                    colaListos = colaListos.OrderBy(p => p.TLlegada).ToList();
+                    procesoEjecutando = colaListos[0];
+                    colaListos.RemoveAt(0);
+
                     // Registrar el tiempo en que comenzó a ejecutarse
                     if (!tiemposInicioEjecucion.ContainsKey(procesoEjecutando.Proceso))
                     {
@@ -92,7 +94,13 @@ namespace Algoritmos_de_Planificacion_
 
             foreach (var nodo in porMover)
             {
-                colaListos.Encolar(nodo.TCpu, nodo.TLlegada);
+                // Agregar a la lista manteniendo el orden original
+                colaListos.Add(new Nodo
+                {
+                    Proceso = nodo.Proceso,
+                    TCpu = nodo.TCpu,
+                    TLlegada = nodo.TLlegada
+                });
                 EliminarProceso(colaInicial, nodo.Proceso);
             }
         }
@@ -133,18 +141,14 @@ namespace Algoritmos_de_Planificacion_
         {
             if (tiemposInicioEjecucion.ContainsKey(proceso) && tiemposFinalizacion.ContainsKey(proceso))
             {
-
-                // Método 2: Tiempo de espera = Tiempo de retorno - Tiempo de CPU
+                // Tiempo de espera = Tiempo de retorno - Tiempo de CPU
                 int tiempoRetorno = CalcularTiempoRetorno(proceso, tiempoLlegada);
-                int tiempoEsperaMetodo = tiempoRetorno - tiempoCPU;
-
-                // Usamos el método 2 que es más confiable
-                return tiempoEsperaMetodo;
+                int tiempoEspera = tiempoRetorno - tiempoCPU;
+                return tiempoEspera;
             }
             return 0;
         }
-
-        private void CalcularTodosLosResultados()
+            private void CalcularTodosLosResultados()
         {
             resultados.Clear();
             bool flag = false;
@@ -187,12 +191,13 @@ namespace Algoritmos_de_Planificacion_
         private string ObtenerColaPreparados()
         {
             List<string> preparados = new List<string>();
-            Nodo aux = colaListos.DevolverFrente();
 
-            while (aux != null)
+            // Ordenar por tiempo de llegada para mostrar correctamente la cola de listos
+            var colaOrdenada = colaListos.OrderBy(p => p.TLlegada).ToList();
+
+            foreach (var nodo in colaOrdenada)
             {
-                preparados.Add($"{aux.Proceso}{aux.TCpu}");
-                aux = aux.Direccion;
+                preparados.Add($"{nodo.Proceso}{nodo.TCpu}");
             }
 
             return string.Join(" - ", preparados);
@@ -225,6 +230,7 @@ namespace Algoritmos_de_Planificacion_
             // Calcular resultados después de completar la simulación
             CalcularTodosLosResultados();
 
+            // MOSTRAR EN ORDEN ORIGINAL (sin ordenar alfabéticamente)
             foreach (var r in resultados)
             {
                 Dtg_Resultados.Rows.Add(r.Proceso.ToString(), r.TiempoEspera, r.TiempoRetorno);
@@ -273,11 +279,4 @@ namespace Algoritmos_de_Planificacion_
 
         }
     }
-
-    /*public class ResultadoProceso
-    {
-        public char Proceso { get; set; }
-        public int TiempoEspera { get; set; }
-        public int TiempoRetorno { get; set; }
-    }*/
 }
