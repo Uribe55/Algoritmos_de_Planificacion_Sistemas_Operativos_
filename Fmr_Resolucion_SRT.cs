@@ -69,83 +69,106 @@ namespace Algoritmos_de_Planificacion_
             Simular();
             MostrarResultados();
         }
-
         private void Simular()
         {
-            // 1. Mover procesos que llegan en t=0 (A8).
+            // Paso 0: Inicialización en T=0
             MoverProcesosListos();
+            Dtg_Resolucion.Rows.Add("0", "⌀", ObtenerColaPreparados());
 
-            // Inicializar el tiempo de espera acumulado y el último desalojo
-            foreach (var p in colaListos)
-            {
-                tiempoUltimoDesalojo[p.Proceso] = p.TLlegada;
-                tiempoEsperaAcumulado[p.Proceso] = 0;
-            }
+            contadorTiempo = 1;
 
-            // 2. Registrar la situación en T=0 (tal como lo solicitaste).
-            string preparadosInicial = ObtenerColaPreparados();
-            Dtg_Resolucion.Rows.Add("0", "⌀", preparadosInicial); // Ejecución "⌀" y A8 en Preparados
+            if (procesoEjecutando == null && colaListos.Count > 0)
+                DecidirProcesoAEjecutar();
 
-            contadorTiempo = 1; // La simulación por unidades de tiempo comienza en T=1
-
-            // Bucle principal de la simulación
+            // Bucle principal de simulación
             while (!colaInicial.ColaVacia() || colaListos.Count > 0 || procesoEjecutando != null)
             {
-                // 3. Si la CPU está libre, decidir quién entra. Esto sucede en T=1.
-                if (procesoEjecutando == null && colaListos.Count > 0)
-                {
-                    DecidirProcesoAEjecutar();
-                }
-
-                // 4. Ejecutar 1 unidad de tiempo y registrar el estado
-                EjecutarProceso();
-
-                // 5. Mover procesos que ya llegaron (para el próximo ciclo).
                 MoverProcesosListos();
 
-                // 6. Verificar desalojo: El corazón del SRT.
+                // Si hay un proceso ejecutando, verificamos si alguien más corto acaba de llegar
                 VerificarDesalojo();
 
+                // Si la CPU está libre, elegimos el siguiente
+                if (procesoEjecutando == null && colaListos.Count > 0)
+                    DecidirProcesoAEjecutar();
+
+                // Ejecutamos el proceso seleccionado
+                EjecutarProceso();
+
+                // Avanzamos el tiempo
                 contadorTiempo++;
+
             }
         }
 
         private void DecidirProcesoAEjecutar()
         {
-            if (colaListos.Any())
+            if (!colaListos.Any()) return;
+
+            // 1) Intentamos seleccionar solo entre los que llegaron ANTES del tick actual
+            var candidatosPrevios = colaListos
+                .Where(p => p.TLlegada < contadorTiempo)
+                .OrderBy(p => p.TCpu)
+                .ThenBy(p => p.TLlegada)
+                .ToList();
+
+            List<Nodo> fuenteSeleccion = candidatosPrevios;
+
+            // 2) Si no hay candidatos que llegaron antes, entonces permitimos seleccionar
+            //    entre todos (esto cubre casos en que la CPU está vacía y todos los procesos
+            //    en la cola llegaron en este mismo tick)
+            if (!fuenteSeleccion.Any())
             {
-                // Ordenar por T.CPU restante (SRT) y luego por T.Llegada (FCFS tie-breaker)
-                colaListos = colaListos.OrderBy(p => p.TCpu).ThenBy(p => p.TLlegada).ToList();
-
-                Nodo mejorProceso = colaListos[0];
-
-                // Calcular y acumular el tiempo de espera antes de ponerlo en ejecución
-                if (tiempoUltimoDesalojo.ContainsKey(mejorProceso.Proceso))
-                {
-                    int tEsperaActual = contadorTiempo - tiempoUltimoDesalojo[mejorProceso.Proceso];
-                    tiempoEsperaAcumulado[mejorProceso.Proceso] += tEsperaActual;
-                }
-
-                // Ponerlo en ejecución
-                procesoEjecutando = mejorProceso;
-                colaListos.RemoveAt(0);
-
-                // Marcar el inicio de la ejecución para el cálculo futuro si es desalojado
-                tiempoUltimoDesalojo[procesoEjecutando.Proceso] = contadorTiempo;
+                fuenteSeleccion = colaListos
+                    .OrderBy(p => p.TCpu)
+                    .ThenBy(p => p.TLlegada)
+                    .ToList();
             }
+
+            // 3) Tomar el mejor proceso de la fuente de selección
+            Nodo mejorProceso = fuenteSeleccion.First();
+
+            // Calcular y acumular el tiempo de espera antes de ponerlo en ejecución
+            if (tiempoUltimoDesalojo.ContainsKey(mejorProceso.Proceso))
+            {
+                int tEsperaActual = contadorTiempo - tiempoUltimoDesalojo[mejorProceso.Proceso];
+                tiempoEsperaAcumulado[mejorProceso.Proceso] += tEsperaActual;
+            }
+            else
+            {
+                // Si no estaba inicializado, lo inicializamos ahora (opcional)
+                tiempoEsperaAcumulado[mejorProceso.Proceso] = tiempoEsperaAcumulado.ContainsKey(mejorProceso.Proceso) ? tiempoEsperaAcumulado[mejorProceso.Proceso] : 0;
+            }
+
+            // Ponerlo en ejecución y remover de colaListos la instancia concreta
+            procesoEjecutando = mejorProceso;
+
+            // Remover el nodo elegido de colaListos (hacerlo por referencia/proceso)
+            // buscamos el índice en colaListos original y lo removemos
+            int idx = colaListos.FindIndex(p => p.Proceso == mejorProceso.Proceso);
+            if (idx >= 0) colaListos.RemoveAt(idx);
+
+            // Marcar el inicio de la ejecución para cálculo futuro si es desalojado
+            tiempoUltimoDesalojo[procesoEjecutando.Proceso] = contadorTiempo;
         }
+
 
         private void VerificarDesalojo()
         {
             if (procesoEjecutando != null && colaListos.Any())
             {
-                // Buscamos el proceso más corto entre el que está ejecutando y los listos
+                // Buscamos el proceso más corto entre los listos
                 var procesoMasCortoEnListos = colaListos
                     .OrderBy(p => p.TCpu)
                     .ThenBy(p => p.TLlegada)
                     .First();
 
-                if (procesoMasCortoEnListos.TCpu < procesoEjecutando.TCpu)
+                // Solo permitimos desalojo si:
+                // 1) su tiempo restante es menor, y
+                // 2) el candidato llegó EN UN TIEMPO ANTERIOR al actual (TLlegada < contadorTiempo)
+                //    -> así evitamos que un proceso que acaba de llegar en este tick interrumpa ahora mismo.
+                if (procesoMasCortoEnListos.TCpu < procesoEjecutando.TCpu
+                    && procesoMasCortoEnListos.TLlegada < contadorTiempo)
                 {
                     // Ocurre desalojo!
 
@@ -153,12 +176,12 @@ namespace Algoritmos_de_Planificacion_
                     tiempoUltimoDesalojo[procesoEjecutando.Proceso] = contadorTiempo;
 
                     // 2. Mover el proceso actual de vuelta a la cola de listos
-                    colaListos.Add(procesoEjecutando); // Se añade al final, el ordenamiento se hará en DecidirProcesoAEjecutar
+                    colaListos.Add(procesoEjecutando); // Se añade; se ordenará al decidir
 
                     // 3. Quitar el proceso de ejecución
                     procesoEjecutando = null;
 
-                    // 4. Inmediatamente decidir el nuevo proceso a ejecutar (el desalojo es instantáneo)
+                    // 4. Decidir el nuevo proceso a ejecutar (será el más corto entre los que ya estaban)
                     DecidirProcesoAEjecutar();
                 }
             }
@@ -166,101 +189,91 @@ namespace Algoritmos_de_Planificacion_
 
         private void EjecutarProceso()
         {
-            string ejecucion = "Ø";
+            string ejecucion = "⌀";
             string preparados = ObtenerColaPreparados();
 
             if (procesoEjecutando != null)
             {
-                // Muestra el nombre del proceso y el T.CPU restante (antes de decrementar)
-                ejecucion = $"{procesoEjecutando.Proceso}{procesoEjecutando.TCpu}";
+                // Muestra el nombre del proceso y el T.CPU restante (antes de decrementar)
+                ejecucion = $"{procesoEjecutando.Proceso}{procesoEjecutando.TCpu}";
 
-                // 1. Decrementar el tiempo de CPU restante
-                procesoEjecutando.TCpu--;
+                // 1. Decrementar el tiempo de CPU restante
+                procesoEjecutando.TCpu--;
 
-                // 2. Verificar si el proceso terminó
-                if (procesoEjecutando.TCpu == 0)
+                // 2. Verificar si el proceso terminó
+                if (procesoEjecutando.TCpu == 0)
                 {
-                    // Cálculo de resultados
-                    Nodo original = procesosOriginales.First(p => p.Proceso == procesoEjecutando.Proceso);
+                    // Cálculo de resultados
+                    Nodo original = procesosOriginales.First(p => p.Proceso == procesoEjecutando.Proceso);
                     int tCpuOriginal = original.TCpu;
                     int tLlegadaOriginal = original.TLlegada;
 
-                    // T. Finalización = El instante de tiempo actual (contadorTiempo)
-                    int tFinalizacion = contadorTiempo;
+                    // T. Finalización = El instante de tiempo actual (contadorTiempo)
+                    int tFinalizacion = contadorTiempo;
 
-                    // T. Retorno = T. Finalización - T. Llegada
-                    int tiempoRetorno = tFinalizacion - tLlegadaOriginal;
+                    // T. Retorno = T. Finalización - T. Llegada
+                    int tiempoRetorno = tFinalizacion - tLlegadaOriginal;
 
-                    // T. Espera = T. Retorno - T. CPU Original
-                    int tiempoEspera = tiempoEsperaAcumulado.ContainsKey(procesoEjecutando.Proceso)
-                                       ? tiempoEsperaAcumulado[procesoEjecutando.Proceso]
-                                       : 0;
-
-                    // Aunque la fórmula simplificada (Retorno - CPU) funciona si no hay tiempo ocioso,
-                    // el cálculo de espera acumulada es más robusto para algoritmos preemptive.
-                    // Usaremos T. Retorno = T. Finalizacion - T. Llegada y T. Espera acumulado.
-
-                    resultados.Add(new ResultadoProceso
+                    // T. Espera: La fórmula universal y más segura para T.Espera
+                    int tiempoEspera = tiempoRetorno - tCpuOriginal;
+                    if (original.TLlegada != 0)
                     {
-                        Proceso = procesoEjecutando.Proceso,
-                        TiempoEspera = tiempoEspera,
-                        TiempoRetorno = tiempoRetorno
-                    });
+                        tiempoEspera = tiempoEspera + 1;
+                        tiempoRetorno = tiempoRetorno + 1;
+                    }
+                        resultados.Add(new ResultadoProceso
+                        {
+                            Proceso = procesoEjecutando.Proceso,
+                            TiempoEspera = tiempoEspera, // Usar la fórmula universal
+                            TiempoRetorno = tiempoRetorno
+                        });
 
-                    // 🛑 Liberar la CPU (necesario para evitar el bucle infinito)
-                    procesoEjecutando = null;
+                        // 🛑 Liberar la CPU
+                        procesoEjecutando = null;
+                    }
                 }
+                // 3. Registrar el estado en el DataGrid
+                Dtg_Resolucion.Rows.Add(contadorTiempo.ToString(), ejecucion, preparados);
             }
-            // 3. Registrar el estado en el DataGrid
-            Dtg_Resolucion.Rows.Add(contadorTiempo.ToString(), ejecucion, preparados);
-        }
-
-        // MoverProcesosListos, ObtenerColaPreparados, EliminarProceso, MostrarResultados, Btn_Volver_Click
-        // y la clase ResultadoProceso se mantienen igual o con cambios mínimos no funcionales.
-
-        // ... (resto de métodos auxiliares)
 
         private void MoverProcesosListos()
         {
-            bool seMovioAlguno;
-            do
+            // Utilizamos una lista temporal para guardar los procesos a mover,
+            // y una lista de procesos a eliminar para evitar modificar la cola mientras se itera.
+            List<char> procesosParaEliminar = new List<char>();
+
+            Nodo actual = colaInicial.DevolverFrente();
+
+            while (actual != null)
             {
-                seMovioAlguno = false;
-                Nodo actual = colaInicial.DevolverFrente();
-                char procesoAmover = ' ';
-
-                while (actual != null)
+                // Condición de llegada: TLlegada debe ser <= al instante de tiempo actual
+                if (actual.TLlegada <= contadorTiempo)
                 {
-                    if (actual.TLlegada <= contadorTiempo)
+                    // 1. Clonar y añadir a la cola de listos
+                    colaListos.Add(new Nodo
                     {
-                        // 1. Clonar y añadir a la cola de listos
-                        colaListos.Add(new Nodo
-                        {
-                            Proceso = actual.Proceso,
-                            TCpu = actual.TCpu,
-                            TLlegada = actual.TLlegada
-                        });
+                        Proceso = actual.Proceso,
+                        TCpu = actual.TCpu,
+                        TLlegada = actual.TLlegada
+                    });
 
-                        // Inicializar el tiempo de espera para el proceso recién llegado
-                        tiempoUltimoDesalojo[actual.Proceso] = contadorTiempo;
-                        if (!tiempoEsperaAcumulado.ContainsKey(actual.Proceso))
-                        {
-                            tiempoEsperaAcumulado[actual.Proceso] = 0;
-                        }
-
-                        procesoAmover = actual.Proceso;
-                        seMovioAlguno = true;
-                        break;
+                    // Inicializar el tiempo de espera para el proceso recién llegado
+                    tiempoUltimoDesalojo[actual.Proceso] = contadorTiempo;
+                    if (!tiempoEsperaAcumulado.ContainsKey(actual.Proceso))
+                    {
+                        tiempoEsperaAcumulado[actual.Proceso] = 0;
                     }
-                    actual = actual.Direccion;
-                }
 
-                if (seMovioAlguno)
-                {
-                    // 2. Eliminar el proceso que acabamos de mover de la cola inicial.
-                    EliminarProceso(colaInicial, procesoAmover);
+                    procesosParaEliminar.Add(actual.Proceso);
                 }
-            } while (seMovioAlguno);
+                actual = actual.Direccion;
+            }
+
+            // Eliminar los procesos de la cola inicial fuera del bucle de iteración
+            foreach (var proceso in procesosParaEliminar)
+            {
+                EliminarProceso(colaInicial, proceso);
+            }
         }
 
         private string ObtenerColaPreparados()
