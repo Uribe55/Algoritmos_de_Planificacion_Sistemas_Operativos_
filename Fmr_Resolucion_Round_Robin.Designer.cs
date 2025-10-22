@@ -103,10 +103,11 @@
             this.Controls.Add(this.Grp_Resultados);
             this.Controls.Add(this.Dtg_Resolucion);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 13F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.Margin = new System.Windows.Forms.Padding(5);
             this.Name = "Fmr_Resolucion_Round_Robin";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Resolucion Round Robin";
+            this.Load += new System.EventHandler(this.Fmr_Resolucion_Round_Robin_Load);
             this.Grp_Resultados.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.Dtg_Resultados)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.Dtg_Resolucion)).EndInit();
