@@ -263,7 +263,7 @@ namespace Algoritmos_de_Planificacion_
                 double promEspera = resultados.Average(r => r.TiempoEspera);
                 double promRetorno = resultados.Average(r => r.TiempoRetorno);
                 Dtg_Resultados.Rows.Add("Promedio", promEspera.ToString("0.00"), promRetorno.ToString("0.00"));
-            }
+            } 
         }
 
         private void Btn_Volver_Click(object sender, EventArgs e)
