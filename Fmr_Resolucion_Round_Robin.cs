@@ -182,7 +182,7 @@ namespace Algoritmos_de_Planificacion_
                     {
                         tiempoEspera = tiempoEspera +1;
                         tiempoRetorno = tiempoRetorno +1;
-                    }
+                    } 
 
                     resultados.Add(new ResultadoProceso
                     {
