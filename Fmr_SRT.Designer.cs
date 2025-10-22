@@ -44,6 +44,7 @@
             this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.btnLimpiar = new System.Windows.Forms.Button();
             this.Grp_Procesos.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Nud_T_Llegada)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.Nud_T_CPU)).BeginInit();
@@ -63,6 +64,7 @@
             // 
             // Grp_Procesos
             // 
+            this.Grp_Procesos.Controls.Add(this.btnLimpiar);
             this.Grp_Procesos.Controls.Add(this.Btn_Back);
             this.Grp_Procesos.Controls.Add(this.Nud_T_Llegada);
             this.Grp_Procesos.Controls.Add(this.Lbl_T_Llegada);
@@ -101,7 +103,7 @@
             // 
             this.Nud_T_Llegada.Location = new System.Drawing.Point(122, 90);
             this.Nud_T_Llegada.Name = "Nud_T_Llegada";
-            this.Nud_T_Llegada.Size = new System.Drawing.Size(84, 32);
+            this.Nud_T_Llegada.Size = new System.Drawing.Size(84, 27);
             this.Nud_T_Llegada.TabIndex = 8;
             this.Nud_T_Llegada.Visible = false;
             // 
@@ -110,7 +112,7 @@
             this.Lbl_T_Llegada.AutoSize = true;
             this.Lbl_T_Llegada.Location = new System.Drawing.Point(15, 92);
             this.Lbl_T_Llegada.Name = "Lbl_T_Llegada";
-            this.Lbl_T_Llegada.Size = new System.Drawing.Size(119, 26);
+            this.Lbl_T_Llegada.Size = new System.Drawing.Size(101, 22);
             this.Lbl_T_Llegada.TabIndex = 7;
             this.Lbl_T_Llegada.Text = "T. Llegada:";
             this.Lbl_T_Llegada.Visible = false;
@@ -124,7 +126,7 @@
             0,
             0});
             this.Nud_T_CPU.Name = "Nud_T_CPU";
-            this.Nud_T_CPU.Size = new System.Drawing.Size(84, 32);
+            this.Nud_T_CPU.Size = new System.Drawing.Size(84, 27);
             this.Nud_T_CPU.TabIndex = 4;
             this.Nud_T_CPU.Value = new decimal(new int[] {
             1,
@@ -137,7 +139,7 @@
             this.Rad_T_Llegada.AutoSize = true;
             this.Rad_T_Llegada.Location = new System.Drawing.Point(66, 58);
             this.Rad_T_Llegada.Name = "Rad_T_Llegada";
-            this.Rad_T_Llegada.Size = new System.Drawing.Size(134, 30);
+            this.Rad_T_Llegada.Size = new System.Drawing.Size(114, 26);
             this.Rad_T_Llegada.TabIndex = 3;
             this.Rad_T_Llegada.TabStop = true;
             this.Rad_T_Llegada.Text = "T. Llegada";
@@ -146,7 +148,7 @@
             // 
             // Btn_Anadir
             // 
-            this.Btn_Anadir.Location = new System.Drawing.Point(122, 171);
+            this.Btn_Anadir.Location = new System.Drawing.Point(129, 175);
             this.Btn_Anadir.Name = "Btn_Anadir";
             this.Btn_Anadir.Size = new System.Drawing.Size(114, 53);
             this.Btn_Anadir.TabIndex = 2;
@@ -159,7 +161,7 @@
             this.Lbl_T_CPU.AutoSize = true;
             this.Lbl_T_CPU.Location = new System.Drawing.Point(41, 27);
             this.Lbl_T_CPU.Name = "Lbl_T_CPU";
-            this.Lbl_T_CPU.Size = new System.Drawing.Size(89, 26);
+            this.Lbl_T_CPU.Size = new System.Drawing.Size(75, 22);
             this.Lbl_T_CPU.TabIndex = 0;
             this.Lbl_T_CPU.Text = "T. CPU:";
             // 
@@ -185,14 +187,14 @@
             this.Column1.HeaderText = "Proceso";
             this.Column1.MinimumWidth = 6;
             this.Column1.Name = "Column1";
-            this.Column1.Width = 121;
+            this.Column1.Width = 101;
             // 
             // Column2
             // 
             this.Column2.HeaderText = "T. CPU";
             this.Column2.MinimumWidth = 6;
             this.Column2.Name = "Column2";
-            this.Column2.Width = 112;
+            this.Column2.Width = 95;
             // 
             // Column4
             // 
@@ -202,9 +204,19 @@
             this.Column4.Visible = false;
             this.Column4.Width = 149;
             // 
+            // btnLimpiar
+            // 
+            this.btnLimpiar.Location = new System.Drawing.Point(9, 175);
+            this.btnLimpiar.Name = "btnLimpiar";
+            this.btnLimpiar.Size = new System.Drawing.Size(114, 53);
+            this.btnLimpiar.TabIndex = 11;
+            this.btnLimpiar.Text = "Limpiar";
+            this.btnLimpiar.UseVisualStyleBackColor = true;
+            this.btnLimpiar.Click += new System.EventHandler(this.btnLimpiar_Click);
+            // 
             // Fmr_SRT
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(13F, 26F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(677, 303);
             this.Controls.Add(this.Btn_Resolver);
@@ -240,5 +252,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
+        private System.Windows.Forms.Button btnLimpiar;
     }
 }

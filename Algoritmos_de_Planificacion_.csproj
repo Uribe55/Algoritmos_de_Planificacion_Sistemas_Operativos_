@@ -93,6 +93,12 @@
     <Compile Include="Fmr_Resolucion_Round_Robin.Designer.cs">
       <DependentUpon>Fmr_Resolucion_Round_Robin.cs</DependentUpon>
     </Compile>
+    <Compile Include="Fmr_Resolucion_SRT.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Fmr_Resolucion_SRT.Designer.cs">
+      <DependentUpon>Fmr_Resolucion_SRT.cs</DependentUpon>
+    </Compile>
     <Compile Include="Fmr_Round_Robin.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -141,6 +147,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Fmr_Resolucion_Round_Robin.resx">
       <DependentUpon>Fmr_Resolucion_Round_Robin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Fmr_Resolucion_SRT.resx">
+      <DependentUpon>Fmr_Resolucion_SRT.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Fmr_Round_Robin.resx">
       <DependentUpon>Fmr_Round_Robin.cs</DependentUpon>
