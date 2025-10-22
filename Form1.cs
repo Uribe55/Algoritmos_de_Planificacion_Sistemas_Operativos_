@@ -99,7 +99,7 @@ namespace Algoritmos_de_Planificacion_
         {
             this.Hide();
             Fmr_Seleccion fmr_Seleccion = new Fmr_Seleccion();
-            fmr_Seleccion.Show();
+            fmr_Seleccion.Show();  
         }
 
         private void Rad_T_Llegada_CheckedChanged(object sender, EventArgs e)
