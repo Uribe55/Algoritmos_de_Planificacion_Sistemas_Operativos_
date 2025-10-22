@@ -168,6 +168,7 @@ namespace Algoritmos_de_Planificacion_
                     });
                 }
             }
+        }
 
         private string ObtenerColaPreparados()
         {
