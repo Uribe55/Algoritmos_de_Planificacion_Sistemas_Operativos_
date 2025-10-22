@@ -68,6 +68,19 @@ namespace Algoritmos_de_Planificacion_
                 return false;
             }
         }
+        public void Encolar(Nodo nodo)
+        {
+            if (frente == null)
+            {
+                frente = nodo;
+                final = nodo;
+            }
+            else
+            {
+                final.Direccion = nodo;
+                final = nodo;
+            }
+        }
         public Cola ClonarCola()
         {
             Cola nuevaCola = new Cola();

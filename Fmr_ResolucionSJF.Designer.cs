@@ -47,6 +47,7 @@
             this.Btn_Volver.TabIndex = 6;
             this.Btn_Volver.Text = "Volver";
             this.Btn_Volver.UseVisualStyleBackColor = true;
+            this.Btn_Volver.Click += new System.EventHandler(this.Btn_Volver_Click);
             // 
             // Grp_Resultados
             // 

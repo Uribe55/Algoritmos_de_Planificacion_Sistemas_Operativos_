@@ -54,8 +54,8 @@ namespace Algoritmos_de_Planificacion_
                     throw new Exception("La cola esta vacia...");
                 }
                 Cola colaParaSimular = objetoCola.ClonarCola();
-                Fmr_Resolucion_FCFS fmr_Resolucion_FCFS = new Fmr_Resolucion_FCFS(colaParaSimular);
-                fmr_Resolucion_FCFS.Show();
+                Fmr_ResolucionSJF fmr_ResolucionSJF = new Fmr_ResolucionSJF(colaParaSimular);
+                fmr_ResolucionSJF .Show();
             }
             catch (Exception ex)
             {
