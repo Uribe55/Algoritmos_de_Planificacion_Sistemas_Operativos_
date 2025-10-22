@@ -259,10 +259,10 @@ namespace Algoritmos_de_Planificacion_
         }
     }
 
-    public class ResultadoProceso
+    /*public class ResultadoProceso
     {
         public char Proceso { get; set; }
         public int TiempoEspera { get; set; }
         public int TiempoRetorno { get; set; }
-    }
+    }*/
 }
