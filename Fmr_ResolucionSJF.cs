@@ -12,6 +12,8 @@ namespace Algoritmos_de_Planificacion_
 {
     public partial class Fmr_ResolucionSJF : Form
     {
+        Cola Inicial;
+        Cola listos;
         public Fmr_ResolucionSJF()
         {
             InitializeComponent();
