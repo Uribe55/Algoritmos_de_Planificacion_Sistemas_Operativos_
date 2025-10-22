@@ -280,10 +280,5 @@ namespace Algoritmos_de_Planificacion_
         {
 
         }
-
-        private void Fmr_Resolucion_Round_Robin_Load(object sender, EventArgs e)
-        {
-
-        }
     }
 }

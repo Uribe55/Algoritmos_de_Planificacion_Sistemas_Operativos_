@@ -95,6 +95,13 @@ namespace Algoritmos_de_Planificacion_
             Nud_T_CPU.Value = 1;
         }
 
+        private void Btn_Back_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            Fmr_Seleccion fmr_Seleccion = new Fmr_Seleccion();
+            fmr_Seleccion.Show();
+        }
+
         private void Rad_T_Llegada_CheckedChanged(object sender, EventArgs e)
         {
             if (Rad_T_Llegada.Checked)
