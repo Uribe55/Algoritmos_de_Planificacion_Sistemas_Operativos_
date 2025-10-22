@@ -28,6 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Fmr_Prioridades));
             this.Lbl_T_CPU = new System.Windows.Forms.Label();
             this.Btn_Anadir = new System.Windows.Forms.Button();
             this.Rad_T_Llegada = new System.Windows.Forms.RadioButton();

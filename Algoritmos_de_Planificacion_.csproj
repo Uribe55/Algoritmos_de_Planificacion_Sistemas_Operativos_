@@ -46,12 +46,43 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Cola.cs" />
     <Compile Include="ColaPrioridades.cs" />
+    <Compile Include="Fmr_FCFS.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Fmr_FCFS.Designer.cs">
+      <DependentUpon>Fmr_FCFS.cs</DependentUpon>
+    </Compile>
     <Compile Include="Fmr_ResolucionPrioridades.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Fmr_ResolucionPrioridades.Designer.cs">
       <DependentUpon>Fmr_ResolucionPrioridades.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Fmr_Resolucion_FCFS.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Fmr_Resolucion_FCFS.Designer.cs">
+      <DependentUpon>Fmr_Resolucion_FCFS.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Fmr_Seleccion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Fmr_Seleccion.Designer.cs">
+      <DependentUpon>Fmr_Seleccion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Fmr_SJF.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Fmr_SJF.Designer.cs">
+      <DependentUpon>Fmr_SJF.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Fmr_SRT.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Fmr_SRT.Designer.cs">
+      <DependentUpon>Fmr_SRT.cs</DependentUpon>
     </Compile>
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
@@ -59,11 +90,27 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="Nodo.cs" />
     <Compile Include="NodoPrioridades.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Fmr_FCFS.resx">
+      <DependentUpon>Fmr_FCFS.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Fmr_ResolucionPrioridades.resx">
       <DependentUpon>Fmr_ResolucionPrioridades.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Fmr_Resolucion_FCFS.resx">
+      <DependentUpon>Fmr_Resolucion_FCFS.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Fmr_Seleccion.resx">
+      <DependentUpon>Fmr_Seleccion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Fmr_SJF.resx">
+      <DependentUpon>Fmr_SJF.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Fmr_SRT.resx">
+      <DependentUpon>Fmr_SRT.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
@@ -76,6 +123,7 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -89,6 +137,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\icons8-back-32.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
