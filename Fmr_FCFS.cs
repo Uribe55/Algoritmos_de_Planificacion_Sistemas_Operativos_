@@ -70,8 +70,8 @@ namespace Algoritmos_de_Planificacion_
                 {
                     throw new Exception("La cola esta vacia...");
                 }
-
-                Fmr_Resolucion_FCFS fmr_Resolucion_FCFS = new Fmr_Resolucion_FCFS(objetoCola);
+                Cola colaParaSimular = objetoCola.ClonarCola();
+                Fmr_Resolucion_FCFS fmr_Resolucion_FCFS = new Fmr_Resolucion_FCFS(colaParaSimular);
                 fmr_Resolucion_FCFS.Show();
             }
             catch (Exception ex)
@@ -85,6 +85,14 @@ namespace Algoritmos_de_Planificacion_
             this.Hide();
             Fmr_Seleccion fmr_Seleccion = new Fmr_Seleccion();
             fmr_Seleccion.Show();
+        }
+
+        private void btnLimpiar_Click(object sender, EventArgs e)
+        {
+            objetoCola = new Cola();
+            Dtg_Procesos.Rows.Clear();
+            Nud_T_CPU.Value = 1;
+            Nud_T_Llegada.Value = 1;
         }
 
         private void Rad_T_Llegada_CheckedChanged_1(object sender, EventArgs e)

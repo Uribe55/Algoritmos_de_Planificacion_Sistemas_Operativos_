@@ -88,6 +88,13 @@ namespace Algoritmos_de_Planificacion_
             }
         }
 
+        private void btnLimpiar_Click(object sender, EventArgs e)
+        {
+            objetoCola = new Cola();
+            Dtg_Procesos.Rows.Clear();
+            Nud_T_CPU.Value = 1;
+        }
+
         private void Rad_T_Llegada_CheckedChanged_1(object sender, EventArgs e)
         {
             if (Rad_T_Llegada.Checked)

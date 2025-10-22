@@ -133,15 +133,13 @@ namespace Algoritmos_de_Planificacion_
         {
             if (tiemposInicioEjecucion.ContainsKey(proceso) && tiemposFinalizacion.ContainsKey(proceso))
             {
-                // Método 1: Tiempo de espera = Tiempo de primera ejecución - Tiempo de llegada
-                int tiempoEsperaMetodo1 = tiemposInicioEjecucion[proceso] - tiempoLlegada;
 
                 // Método 2: Tiempo de espera = Tiempo de retorno - Tiempo de CPU
                 int tiempoRetorno = CalcularTiempoRetorno(proceso, tiempoLlegada);
-                int tiempoEsperaMetodo2 = tiempoRetorno - tiempoCPU;
+                int tiempoEsperaMetodo = tiempoRetorno - tiempoCPU;
 
                 // Usamos el método 2 que es más confiable
-                return tiempoEsperaMetodo2;
+                return tiempoEsperaMetodo;
             }
             return 0;
         }
@@ -155,9 +153,10 @@ namespace Algoritmos_de_Planificacion_
                 if (tiemposInicioEjecucion.ContainsKey(proceso.Proceso) &&
                     tiemposFinalizacion.ContainsKey(proceso.Proceso))
                 {
+
                     int tiempoRetorno = CalcularTiempoRetorno(proceso.Proceso, proceso.TLlegada)+1;
                     int tiempoEspera = CalcularTiempoEspera(proceso.Proceso, proceso.TLlegada, proceso.TCpu)+1;
-                    if (tiempoEspera < 0 || tiempoEspera == 0) tiempoEspera = 0;
+                    if (proceso.TLlegada< 0 || proceso.TLlegada == 0) tiempoEspera = 0;
 
                     resultados.Add(new ResultadoProceso
                     {
