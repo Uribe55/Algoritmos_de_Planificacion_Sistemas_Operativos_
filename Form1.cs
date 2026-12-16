@@ -68,15 +68,21 @@ namespace Algoritmos_de_Planificacion_
 
         private void Btn_Resolver_Click(object sender, EventArgs e)
         {
-            /*this.Hide();
-            Fmr_ResolucionPrioridades fmr_ResolucionPrioridades = new Fmr_ResolucionPrioridades(objetoCola);
-            fmr_ResolucionPrioridades.Show();*/
-            ColaPrioridades colaParaSimular = objetoCola.ClonarCola();
+            try
+            {
+                if (objetoCola.ColaVacia())
+                {
+                    throw new Exception("La cola esta vacia...");
+                }
+                ColaPrioridades colaParaSimular = objetoCola.ClonarCola();
 
-            Fmr_ResolucionPrioridades fmr_ResolucionPrioridades = new Fmr_ResolucionPrioridades(colaParaSimular);
-            fmr_ResolucionPrioridades.Show();
-            /*Fmr_ResolucionPrioridades fmr_ResolucionPrioridades = new Fmr_ResolucionPrioridades(objetoCola);
-            fmr_ResolucionPrioridades.Show();*/
+                Fmr_ResolucionPrioridades fmr_ResolucionPrioridades = new Fmr_ResolucionPrioridades(colaParaSimular);
+                fmr_ResolucionPrioridades.Show();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnLimpiar_Click(object sender, EventArgs e)
