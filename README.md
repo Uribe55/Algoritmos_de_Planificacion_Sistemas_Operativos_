@@ -99,6 +99,7 @@ Resources/                                   Recursos gráficos (icono de volver
 - La navegación entre ventanas usa `Show()`/`Hide()` y `Application.Exit()` para salir.
 - No se encontró documentación original del proyecto.
 - No se definió una licencia en el repositorio original; no se añadió ninguna.
+- En el algoritmo **Round Robin**, registrar procesos con tiempos de llegada no ordenados cronológicamente puede provocar inconsistencias en la gestión de la cola de procesos preparados. Se recomienda registrar los procesos en orden ascendente de llegada. Esta limitación se conserva como parte del alcance académico original.
 
 ## Capturas
 
