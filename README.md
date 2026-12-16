@@ -97,8 +97,14 @@ Resources/                                   Recursos gráficos (icono de volver
 - `Form1.cs` contiene la clase `Fmr_Prioridades` (el nombre del archivo no coincide con la clase).
 - En `Form1.cs` existen dos manejadores duplicados (`btnLimpiar_Click` y `btnLimpiar_Click_1`).
 - La navegación entre ventanas usa `Show()`/`Hide()` y `Application.Exit()` para salir.
-- No se encontró documentación original del proyecto ni capturas de pantalla; las capturas quedan pendientes.
+- No se encontró documentación original del proyecto.
 - No se definió una licencia en el repositorio original; no se añadió ninguna.
+
+## Capturas
+
+![Ventana de selección de método](docs/screenshots/menu_principal.png)
+
+*Captura real tomada el 2026-12-15 ejecutando `bin\Debug\Algoritmos_de_Planificacion_.exe`. Muestra la ventana inicial de selección del método de planificación.*
 
 ## Contribuciones (según el historial Git de `master`)
 
