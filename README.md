@@ -106,6 +106,14 @@ Resources/                                   Recursos gráficos (icono de volver
 
 *Captura real tomada el 2026-12-15 ejecutando `bin\Debug\Algoritmos_de_Planificacion_.exe`. Muestra la ventana inicial de selección del método de planificación.*
 
+![Registro de procesos FCFS](docs/screenshots/registro_fcfs.png)
+
+*Formulario de registro de FCFS con cuatro procesos ficticios (A: 5, B: 3, C: 1, D: 4) y sus tiempos de llegada.*
+
+![Resultados FCFS](docs/screenshots/resultado_fcfs.png)
+
+*Ventana de resolución de FCFS con la línea de tiempo, la cola de preparados y los tiempos de espera, retorno y promedios.*
+
 ## Contribuciones (según el historial Git de `master`)
 
 | Autor (tal como figura en Git) | Commits sin merges | Aportes principales |
