@@ -40,10 +40,10 @@ Clase pública sencilla definida en `Fmr_ResolucionPrioridades.cs` con `Proceso`
 ## Convenciones de la simulación
 
 - El tiempo avanza en unidades discretas (`contadorTiempo`).
-- Los procesos de la cola inicial pasan a la cola de preparados cuando su `TLlegada <= contadorTiempo`.
+- Los procesos de la cola inicial pasan a la cola de preparados cuando su `TLlegada < contadorTiempo`, de modo que un proceso que llega en `L` se ejecuta por primera vez en la fila `L+1`.
 - Cada fila de `Dtg_Resolucion` muestra el instante, el proceso en ejecución con su tiempo de CPU restante (p. ej. `A5`) y los procesos preparados (p. ej. `B3 - C2`); `Ø` representa CPU inactiva.
-- Los tiempos de espera y retorno se calculan al finalizar cada proceso. La fórmula aplicada en cada formulario es específica del algoritmo (ver `ALGORITMOS.md`); se conservó tal cual el código original.
+- Los tiempos de retorno y espera se calculan al finalizar cada proceso con las fórmulas estándar: retorno = finalización − llegada; espera = retorno − CPU original.
 
 ## Pruebas
 
-`tests/PruebasUnitarias` es un proyecto MSTest independiente (no está incluido en `Algoritmos_de_Planificacion_.sln`) que referencia el proyecto WinForms y prueba las estructuras `Cola` y `ColaPrioridades` usando solo su API pública. La lógica de simulación de los formularios no es testeable sin refactorizar; no se modificó el código funcional en esta etapa.
+`tests/PruebasUnitarias` es un proyecto MSTest independiente (no está incluido en `Algoritmos_de_Planificacion_.sln`) que referencia el proyecto WinForms. Incluye pruebas de las estructuras `Cola` y `ColaPrioridades` y pruebas funcionales de los cinco simuladores que invocan el evento `Load` de cada formulario de resolución en un hilo STA y verifican el orden de ejecución, la línea de tiempo y los tiempos de espera/retorno mostrados en las tablas.

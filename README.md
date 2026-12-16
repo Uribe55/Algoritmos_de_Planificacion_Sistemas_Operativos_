@@ -2,7 +2,7 @@
 
 Aplicación de escritorio desarrollada en **C# con Windows Forms (.NET Framework 4.7.2)** para la asignatura de **Sistemas Operativos y Servidores**. Simula y resuelve cinco algoritmos clásicos de planificación de CPU, mostrando la línea de tiempo de ejecución, la cola de procesos preparados y los tiempos de espera y retorno de cada proceso.
 
-> Proyecto académico de equipo. El código proviene de la rama `master` del repositorio original y se conserva en la rama `integration/portfolio` con documentación y pruebas añadidas, sin alterar la lógica existente.
+> Proyecto académico de equipo. El código proviene de la rama `master` del repositorio original y se conserva en la rama `integration/portfolio` con documentación, pruebas y correcciones puntuales de defectos demostrables (ver `docs/ALGORITMOS.md`).
 
 ## Funcionalidades
 
@@ -50,7 +50,7 @@ También puede compilarse con `dotnet build Algoritmos_de_Planificacion_.sln` en
 
 ## Pruebas
 
-Las pruebas de caracterización de las estructuras `Cola` y `ColaPrioridades` se encuentran en `tests/PruebasUnitarias`:
+Las pruebas se encuentran en `tests/PruebasUnitarias`:
 
 ```powershell
 dotnet test tests\PruebasUnitarias\PruebasUnitarias.csproj
@@ -59,9 +59,11 @@ dotnet test tests\PruebasUnitarias\PruebasUnitarias.csproj
 Resultado registrado el 2026-12-15 (equipo de desarrollo, Windows, .NET SDK 11.0.100-rc.3, MSBuild de VS 18 Insiders):
 
 - Compilación de la solución: correcta (Debug, AnyCPU).
-- Pruebas: **14 superadas, 0 fallidas, 0 omitidas** (`ColaPruebas` 7, `ColaPrioridadesPruebas` 7).
+- Pruebas: **25 superadas, 0 fallidas, 0 omitidas**.
+  - `ColaPruebas` (7) y `ColaPrioridadesPruebas` (7): estructuras de cola.
+  - `SimuladorPruebas` (11): casos conocidos de FCFS, SJF, SRT, Round Robin y Prioridades; verifican orden de ejecución, línea de tiempo y tiempos de espera/retorno.
 
-Las pruebas cubren únicamente las estructuras de cola. La lógica de simulación de cada algoritmo está integrada en el código de los formularios de resolución y no cuenta con pruebas automatizadas; se verificó de forma manual. Ver `docs/ARQUITECTURA.md` y `docs/ALGORITMOS.md`.
+Al verificar los simuladores se corrigieron defectos demostrables del código original (documentados en `docs/ALGORITMOS.md`): la incorporación de procesos un instante antes de su llegada, el cálculo de tiempos con compensaciones `+1` según la llegada, el desalojo tardío en SRT cuando un proceso llegaba en el mismo instante y la falta de validación de cola vacía en Prioridades. Ver `docs/ARQUITECTURA.md` y `docs/ALGORITMOS.md`.
 
 ## Arquitectura
 
@@ -91,7 +93,7 @@ Resources/                                   Recursos gráficos (icono de volver
 ## Limitaciones conocidas
 
 - Solo funciona en Windows (Windows Forms sobre .NET Framework 4.7.2).
-- La lógica de simulación está acoplada al código de los formularios, por lo que las pruebas automatizadas se limitan a las estructuras de cola.
+- La lógica de simulación está acoplada al código de los formularios; las pruebas funcionales la ejercitan invocando el evento `Load` de cada formulario en un hilo STA.
 - `Form1.cs` contiene la clase `Fmr_Prioridades` (el nombre del archivo no coincide con la clase).
 - En `Form1.cs` existen dos manejadores duplicados (`btnLimpiar_Click` y `btnLimpiar_Click_1`).
 - La navegación entre ventanas usa `Show()`/`Hide()` y `Application.Exit()` para salir.
