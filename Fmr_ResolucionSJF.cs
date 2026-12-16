@@ -140,7 +140,7 @@ namespace Algoritmos_de_Planificacion_
 
                 while (actual != null)
                 {
-                    if (actual.TLlegada <= contadorTiempo)
+                    if (actual.TLlegada < contadorTiempo)
                     {
                         colaListos.Add(new Nodo
                         {
@@ -183,14 +183,6 @@ namespace Algoritmos_de_Planificacion_
 
                     int tiempoRetorno = tFinalizacion - tLlegadaOriginal;
                     int tiempoEspera = tiempoRetorno - tCpuOriginal;
-                    if (original.TLlegada != 0)
-                    {
-                        if (tiempoEspera != 0)
-                        {
-                            tiempoRetorno =  tiempoRetorno +1;
-                            tiempoEspera = tiempoEspera +1;
-                        }
-                    }
                     if (tiempoEspera < 0) tiempoEspera = 0;
 
                     resultados.Add(new ResultadoProceso

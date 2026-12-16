@@ -163,12 +163,6 @@ namespace Algoritmos_de_Planificacion_
                     int tiempoRetorno = tiemposFinalizacion[proceso.Proceso] - proceso.TLlegada;
 
                     int tiempoEspera = tiempoRetorno - proceso.TCpu;
-                    Nodo original = procesosOriginales.First(p => p.Proceso == proceso.Proceso);
-                    if (original.TLlegada!=0)
-                    {
-                        tiempoEspera = tiempoEspera +1;
-                        tiempoRetorno = tiempoRetorno +1;
-                    } 
 
                     resultados.Add(new ResultadoProceso
                     {
@@ -187,7 +181,7 @@ namespace Algoritmos_de_Planificacion_
 
             while (actual != null)
             {
-                if (actual.TLlegada <= contadorTiempo)
+                if (actual.TLlegada < contadorTiempo)
                     porMover.Add(actual);
                 actual = actual.Direccion;
             }

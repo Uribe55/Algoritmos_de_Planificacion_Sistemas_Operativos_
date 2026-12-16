@@ -115,7 +115,7 @@
 
                     while (actual != null)
                     {
-                        if (actual.TLlegada <= contadorTiempo)
+                        if (actual.TLlegada < contadorTiempo)
                         {
                             NodoPrioridades nodoClon = new NodoPrioridades()
                             {
@@ -146,7 +146,7 @@
 
                 while (actual != null)
                 {
-                    if (actual.TLlegada <= contadorTiempo)
+                    if (actual.TLlegada < contadorTiempo)
                     {
                         if (anterior == null)
                         {
@@ -205,16 +205,7 @@
                         int tFinalizacion = contadorTiempo;
                     
                         int tiempoRetorno = tFinalizacion - original.TLlegada;
-                    int tiempoEspera = tiempoRetorno - tCpuOriginal;
-                    if (original.TLlegada!=0)
-                    {
-                        if (tiempoEspera != 0)
-                        {
-                            tiempoEspera = tiempoEspera + 1;
-                            tiempoRetorno = tFinalizacion - original.TLlegada + 1;
-                        }
-                    }
-                    
+                        int tiempoEspera = tiempoRetorno - tCpuOriginal;
 
                         if (tiempoEspera < 0) tiempoEspera = 0;
 

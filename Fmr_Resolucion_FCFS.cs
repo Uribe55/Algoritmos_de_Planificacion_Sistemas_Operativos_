@@ -82,7 +82,7 @@ namespace Algoritmos_de_Planificacion_
 
             while (actual != null)
             {
-                if (actual.TLlegada <= contadorTiempo)
+                if (actual.TLlegada < contadorTiempo)
                     porMover.Add(actual);
                 actual = actual.Direccion;
             }
@@ -141,32 +141,14 @@ namespace Algoritmos_de_Planificacion_
             private void CalcularTodosLosResultados()
         {
             resultados.Clear();
-            bool flag = false;
 
             foreach (var proceso in procesosOriginales)
             {
                 if (tiemposInicioEjecucion.ContainsKey(proceso.Proceso) &&
                     tiemposFinalizacion.ContainsKey(proceso.Proceso))
                 {
-
-                    int tiempoRetorno = CalcularTiempoRetorno(proceso.Proceso, proceso.TLlegada) + 1;
-
-                    if (proceso.TLlegada < 0 || proceso.TLlegada == 0) { tiempoRetorno = tiempoRetorno - 1; }
-
-                    int tiempoEspera = CalcularTiempoEspera(proceso.Proceso, proceso.TLlegada, proceso.TCpu) + 1;
-
-                    if (proceso.TLlegada < 0 || proceso.TLlegada == 0)
-                    {
-                        if (flag == false)
-                        {
-                            tiempoEspera = 0;
-                            flag = true;
-                        }
-                        else
-                        {
-                            tiempoEspera--;
-                        }
-                    }
+                    int tiempoRetorno = CalcularTiempoRetorno(proceso.Proceso, proceso.TLlegada);
+                    int tiempoEspera = tiempoRetorno - proceso.TCpu;
 
                     resultados.Add(new ResultadoProceso
                     {
